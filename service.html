@@ -1,0 +1,2907 @@
+index.html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL HABIB DELIVERY</title>
+    <!-- Font Awesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --surface-color: #161616;
+            --surface-accent: #222222;
+            --primary: #f97316;
+            --primary-hover: #ea580c;
+            --text-main: #ffffff;
+            --text-muted: #a3a3a3;
+            --border-color: #2f2f2f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: relative;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--surface-color);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            min-height: 85px;
+        }
+
+        .header-left-logo {
+            position: absolute;
+            left: 15px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+
+        .header-title-block {
+            text-align: center;
+        }
+
+        .main-title {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+        .app-container {
+            display: flex;
+            flex: 1;
+            position: relative;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 20px 15px 120px 15px; /* Grand espace pour le panier flottant */
+        }
+
+        /* Barre des catégories principales */
+        .category-navbar {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 10px 5px;
+            margin-bottom: 15px;
+            scrollbar-width: none;
+        }
+
+        .category-navbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-btn {
+            background-color: var(--surface-color);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-btn.active {
+            background-color: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+        }
+
+        .establishments-selection-container {
+            margin-bottom: 25px;
+        }
+
+        .establishments-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .establishments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        .establishment-card-btn {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 15px 10px;
+            border-radius: 12px;
+            color: var(--text-main);
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .establishment-card-btn i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .establishment-card-btn.active {
+            border-color: var(--primary);
+            background-color: rgba(249, 115, 22, 0.1);
+            transform: scale(1.02);
+        }
+
+        .subcategory-navbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            padding: 5px 5px 15px 5px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .subcategory-btn {
+            background-color: var(--surface-accent);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .subcategory-btn.active {
+            color: var(--primary);
+            border-color: var(--primary);
+            background-color: rgba(249, 115, 22, 0.1);
+        }
+
+        /* En-tête de section */
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+            padding-left: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .items-count {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .product-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .product-card:hover {
+            border-color: #444;
+            transform: translateY(-1px);
+        }
+
+        .product-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .product-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease, transform 0.1s;
+            flex-shrink: 0;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .add-to-cart-btn:active {
+            transform: scale(0.9);
+        }
+
+        .custom-order-box {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .custom-order-box h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .custom-order-box p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .custom-textarea {
+            width: 100%;
+            height: 120px;
+            background-color: var(--surface-accent);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            padding: 12px;
+            font-size: 0.95rem;
+            resize: none;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .custom-textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-add-custom {
+            margin-top: 15px;
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-add-custom:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .bottom-cart-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 500px;
+            background-color: var(--surface-color);
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+            cursor: pointer;
+            z-index: 100;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .bottom-cart-bar:hover {
+            background-color: var(--surface-accent);
+            transform: translateX(-50%) translateY(-2px);
+        }
+
+        .bottom-cart-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .bottom-cart-icon-wrapper {
+            position: relative;
+            font-size: 1.6rem;
+            color: var(--primary);
+        }
+
+        .bottom-cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background-color: #ffffff;
+            color: var(--bg-color);
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--primary);
+        }
+
+        .bottom-cart-text h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .bottom-cart-text p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .bottom-cart-total-badge {
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .cart-modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 150;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .cart-modal-backdrop.open {
+            display: block;
+            opacity: 1;
+        }
+
+        .cart-modal {
+            position: fixed;
+            bottom: -100%;
+            left: 0;
+            right: 0;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--surface-color);
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            z-index: 160;
+            transition: bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .cart-modal.open {
+            bottom: 0;
+        }
+
+        .cart-modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cart-modal-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-modal-header h2 i {
+            color: var(--primary);
+        }
+
+        .close-modal-btn {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .cart-modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .cart-section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        /* Liste des articles du panier */
+        .modal-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cart-item {
+            background-color: var(--surface-accent);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .cart-item-row1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .cart-item-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .cart-item-del-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 0.95rem;
+            padding: 2px;
+            transition: opacity 0.15s;
+        }
+
+        .cart-item-del-btn:hover {
+            opacity: 0.8;
+        }
+
+        .cart-item-row2 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .cart-qty-btn {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s;
+        }
+
+        .cart-qty-btn:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .cart-qty-val {
+            font-size: 0.85rem;
+            font-weight: 600;
+            width: 30px;
+            text-align: center;
+        }
+
+        .cart-item-prices {
+            text-align: right;
+        }
+
+        .cart-item-subtotal {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .cart-item-uprice {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .cart-item-custom-label {
+            color: #eab308;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Bloc Localisation dans le Panier */
+        .cart-location-box {
+            background-color: var(--surface-accent);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .location-status {
+            background-color: var(--surface-color);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-left: 3px solid #444;
+            word-break: break-word;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+        }
+
+        .location-status.success {
+            border-left-color: #22c55e;
+            color: var(--text-main);
+        }
+
+        .location-status.error {
+            border-left-color: #ef4444;
+            color: #ef4444;
+        }
+
+        .btn-location {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-location:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Pied de page du panier */
+        .cart-modal-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--surface-color);
+        }
+
+        .cart-modal-total-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .total-price-area {
+            text-align: right;
+        }
+
+        .total-price-text {
+            color: var(--primary);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .shipping-note {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .btn-order-whatsapp {
+            width: 100%;
+            background-color: #25d366;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-order-whatsapp:hover {
+            background-color: #20ba5a;
+        }
+
+        #toastContainer {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 90%;
+            max-width: 350px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background-color: #1e1e1e;
+            color: #fff;
+            border-left: 4px solid var(--primary);
+            border-radius: 6px;
+            padding: 12px 16px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            pointer-events: auto;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.error {
+            border-left-color: #ef4444;
+        }
+
+        /* Adaptations d'écran */
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 1.3rem;
+            }
+            .header-left-logo {
+                width: 45px;
+                height: 45px;
+                left: 10px;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .product-card {
+                padding: 12px;
+            }
+            .product-name {
+                font-size: 0.9rem;
+            }
+            .add-to-cart-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 0.85rem;
+            }
+        }
+        /* ===== RESPONSIVE POUR MOBILE ===== */
+
+/* Pour les écrans de moins de 768px (tablettes et mobiles) */
+@media screen and (max-width: 768px) {
+    /* Header */
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px;
+        min-height: 70px;
+    }
+    .header-left-logo {
+        position: static;
+        width: 40px;
+        height: 40px;
+        margin-right: 10px;
+    }
+    .main-title {
+        font-size: 1.2rem;
+    }
+    .subtitle {
+        font-size: 0.65rem;
+    }
+
+    /* Barre de catégories */
+    .category-navbar {
+        gap: 8px;
+        padding: 8px 2px;
+    }
+    .category-btn {
+        font-size: 0.8rem;
+        padding: 6px 14px;
+    }
+
+    /* Grille des établissements */
+    .establishments-grid {
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        gap: 8px;
+    }
+    .establishment-card-btn {
+        padding: 10px 6px;
+        font-size: 0.8rem;
+    }
+    .establishment-card-btn i {
+        font-size: 1.2rem;
+    }
+
+    /* Sous-catégories */
+    .subcategory-navbar {
+        gap: 6px;
+        padding: 5px 2px;
+    }
+    .subcategory-btn {
+        font-size: 0.7rem;
+        padding: 4px 10px;
+    }
+
+    /* Titre de section */
+    .section-title {
+        font-size: 1.1rem;
+        padding-left: 8px;
+    }
+    .items-count {
+        font-size: 0.7rem;
+    }
+
+    /* Grille des produits */
+    .products-grid {
+        grid-template-columns: 1fr; /* Une seule colonne */
+        gap: 10px;
+    }
+    .product-card {
+        padding: 12px;
+        border-radius: 8px;
+    }
+    .product-name {
+        font-size: 0.9rem;
+    }
+    .product-price {
+        font-size: 0.95rem;
+    }
+    .add-to-cart-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+    }
+
+    /* Zone "Autre" (commande personnalisée) */
+    .custom-order-box {
+        padding: 15px;
+    }
+    .custom-order-box h3 {
+        font-size: 1rem;
+    }
+    .custom-textarea {
+        height: 80px;
+        font-size: 0.85rem;
+    }
+
+    /* Panier flottant */
+    .bottom-cart-bar {
+        width: 95%;
+        padding: 10px 16px;
+        border-radius: 30px;
+    }
+    .bottom-cart-icon-wrapper {
+        font-size: 1.3rem;
+    }
+    .bottom-cart-text h4 {
+        font-size: 0.85rem;
+    }
+    .bottom-cart-text p {
+        font-size: 0.7rem;
+    }
+    .bottom-cart-total-badge {
+        font-size: 0.85rem;
+        padding: 6px 12px;
+    }
+
+    /* Modal panier */
+    .cart-modal {
+        max-width: 100%;
+        border-radius: 20px 20px 0 0;
+    }
+    .cart-modal-header h2 {
+        font-size: 1.1rem;
+    }
+    .cart-item-name {
+        font-size: 0.85rem;
+    }
+    .cart-item-subtotal {
+        font-size: 0.85rem;
+    }
+    .cart-qty-btn {
+        width: 24px;
+        height: 24px;
+        font-size: 0.75rem;
+    }
+    .cart-qty-val {
+        width: 24px;
+        font-size: 0.75rem;
+    }
+    .total-price-text {
+        font-size: 1.2rem;
+    }
+    .btn-order-whatsapp {
+        font-size: 0.95rem;
+        padding: 12px;
+    }
+}
+
+/* Pour les très petits écrans (moins de 480px) */
+@media screen and (max-width: 480px) {
+    .main-title {
+        font-size: 1rem;
+    }
+    .category-btn {
+        font-size: 0.7rem;
+        padding: 5px 10px;
+    }
+    .establishments-grid {
+        grid-template-columns: 1fr 1fr; /* Deux colonnes */
+    }
+    .product-card {
+        padding: 10px;
+    }
+    .product-name {
+        font-size: 0.8rem;
+    }
+    .product-price {
+        font-size: 0.85rem;
+    }
+    .bottom-cart-bar {
+        padding: 8px 12px;
+        border-radius: 25px;
+    }
+    .bottom-cart-total-badge {
+        font-size: 0.75rem;
+        padding: 4px 10px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Conteneur des Toasts de notifications -->
+    <div id="toastContainer"></div>
+
+    <header>
+        <img class="header-left-logo" src="assets/logo.svg" alt="EL HABIB DELIVERY LOGO" onerror="this.src='https://placehold.co/100x100/161616/f97316?text=HD'">
+        <div class="header-title-block">
+            <h1 class="main-title">EL HABIB DELIVERY</h1>
+            <p class="subtitle"><i class="fa-solid fa-bolt"></i> Livraison rapide chez vous</p>
+        </div>
+        </header>
+
+    <div class="app-container">
+        <!-- Zone Contenu de gauche -->
+        <main class="content-area">
+            
+            <!-- Barre horizontale de navigation des catégories principales -->
+            <nav class="category-navbar" id="categoryNavbar">
+                <!-- Les boutons principaux seront insérés dynamiquement par JavaScript -->
+            </nav>
+
+            <!-- Sélection intermédiaire d'établissement (Restaurant, Supermarché, Autre) -->
+            <div class="establishments-selection-container" id="establishmentsSelection" style="display: none;">
+                <h3 class="establishments-title" id="establishmentsTitleLabel"><i class="fa-solid fa-store"></i> Sélectionner</h3>
+                <div class="establishments-grid" id="establishmentsGrid">
+                    <!-- Inséré par JS -->
+                </div>
+            </div>
+
+            <!-- Deuxième barre horizontale des sous-catégories -->
+            <nav class="subcategory-navbar" id="subcategoryNavbar" style="display: none;">
+                <!-- Les boutons de sous-catégorie seront insérés dynamiquement par JavaScript -->
+            </nav>
+
+            <!-- Titre dynamique de la catégorie / sous-catégorie -->
+            <div class="section-title">
+                <span id="activeCategoryTitle">Suggestions</span>
+                <span class="items-count" id="itemsCountDisplay"></span>
+            </div>
+
+            <!-- Grilles de suggestions et sous-catégories / Formulaire personnalisé -->
+            <div id="menuRenderContainer">
+                <!-- Les cartes produits ou le formulaire de la catégorie "Autre" seront injectés ici -->
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Barre du panier flottante au bas de la page -->
+    <div class="bottom-cart-bar" id="bottomCartBar">
+        <div class="bottom-cart-info">
+            <div class="bottom-cart-icon-wrapper">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <div class="bottom-cart-badge" id="bottomCartBadge">0</div>
+            </div>
+            <div class="bottom-cart-text">
+                <h4>Votre Panier</h4>
+                <p id="bottomCartSubtitle">Aucun article sélectionné</p>
+            </div>
+        </div>
+        <div class="bottom-cart-total-badge" id="bottomCartTotal">0.00 DH</div>
+    </div>
+
+    <!-- Modal Panier (Overlay & Volet coulissant du bas) -->
+    <div class="cart-modal-backdrop" id="cartModalBackdrop"></div>
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal-header">
+            <h2><i class="fa-solid fa-basket-shopping"></i> Votre Commande</h2>
+            <button class="close-modal-btn" id="btnCloseCartModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="cart-modal-body">
+            <!-- Section 1 : Articles -->
+            <div>
+                <h3 class="cart-section-title"><i class="fa-solid fa-list"></i> Articles choisis</h3>
+                <div class="modal-items-list" id="cartItemsList">
+                    <!-- Rempli par JS -->
+                </div>
+            </div>
+
+            <!-- Section 2 : Localisation intégrée dans le Panier -->
+            <div class="cart-location-box">
+                <h3 class="cart-section-title" style="border:none; margin:0;"><i class="fa-solid fa-location-dot"></i> Adresse de livraison</h3>
+                <div class="location-box" style="margin-top: 10px;">
+                    <div class="location-status" id="locationStatus">
+                        Recherche automatique de votre adresse en cours...
+                    </div>
+                    <button class="btn-location" id="btnGetLocation" style="width: 100%; margin-top: 10px;">
+                        <i class="fa-solid fa-arrow-rotate-right"></i> Actualiser ma position GPS
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-modal-footer">
+            <div class="cart-modal-total-section">
+                <span style="font-weight: 600; font-size: 1.1rem;">Total :</span>
+                <div class="total-price-area">
+                    <span class="total-price-text" id="cartTotalPrice">0.00 DH</span>
+                    <div class="shipping-note">(+ frais de livraison)</div>
+                </div>
+            </div>
+            <button class="btn-order-whatsapp" id="btnOrderWhatsapp">
+                <i class="fa-brands fa-whatsapp"></i> 📦 Commander via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const MULTI_CATEGORIES_DB = {
+            "Restaurant & Snack": {                              
+                "Chahd Cham": {
+                    "Entrées / Salades": [
+                        { id: "cc_salade_thon", name: "Salade Thon", price: 30 },
+                        { id: "cc_salade_nicoise", name: "Salade Niçoise", price: 30 },
+                        { id: "cc_salade_normale", name: "Salade Normale", price: 20 },
+                        { id: "cc_salade_russe", name: "Salade Russe", price: 30 }
+                    ],
+                    "Plats principaux": [
+                        { id: "cc_plat_chawarma_poulet", name: "Plat Chawarma Poulet", price: 58 },
+                        { id: "cc_plat_filet_poulet", name: "Plat Filet Poulet", price: 58 },
+                        { id: "cc_plat_poulet_mexicain", name: "Plat Poulet Mexicain", price: 58 },
+                        { id: "cc_plat_viande_hachee", name: "Plat brochettes de Viande Hachée grillées", price: 86 },
+                        { id: "cc_plat_falafel", name: "Plat Falafel (végétarien)", price: 25 },
+                        { id: "cc_plat_chawarma_arabe", name: "Plat Chawarma Arabe", price: 50 }
+                    ],
+                    "Tacos": [
+                        { id: "cc_tacos_poulet", name: "Tacos Poulet", price: 28 },
+                        { id: "cc_tacos_mixte", name: "Tacos Mixte", price: 29 },
+                        { id: "cc_tacos_viande_hachee", name: "Tacos Viande Hachée", price: 30 }
+                    ],
+                    "Pizzas": [
+                        { id: "cc_pizza_royale", name: "Pizza Royale", price: 65 },
+                        { id: "cc_pizza_chahd_cham", name: "Pizza Chahd Cham", price: 60 },
+                        { id: "cc_pizza_viande_hachee", name: "Pizza Viande Hachée", price: 50 },
+                        { id: "cc_pizza_crevettes", name: "Pizza Crevettes", price: 50 },
+                        { id: "cc_pizza_chawarma", name: "Pizza Chawarma", price: 50 },
+                        { id: "cc_pizza_legumes", name: "Pizza Légumes", price: 45 },
+                        { id: "cc_pizza_champignons", name: "Pizza Champignons", price: 45 },
+                        { id: "cc_pizza_thon", name: "Pizza Thon", price: 45 },
+                        { id: "cc_pizza_margherita", name: "Pizza Margherita", price: 40 },
+                    ],
+                    "Sandwiches": [
+                        { id: "cc_sandwich_chawarma_super", name: "Sandwich Chawarma Super", price: 35 },
+                        { id: "cc_sandwich_quesadilla", name: "Sandwich Quesadilla", price: 30 },
+                        { id: "cc_sandwich_chawarma", name: "Sandwich Chawarma", price: 25 },
+                        { id: "cc_sandwich_mexicain", name: "Sandwich Mexicain", price: 25 },
+                        { id: "cc_sandwich_poulet_indien", name: "Sandwich Poulet Indien", price: 25 },
+                        { id: "cc_sandwich_supreme", name: "Sandwich Suprême", price: 25 },
+                        { id: "cc_sandwich_flamenco", name: "Sandwich Flamenco", price: 25 },
+                        { id: "cc_sandwich_latino", name: "Sandwich Latino", price: 25 },
+                        { id: "cc_sandwich_viande_hachee", name: "Sandwich Viande Hachée", price: 25 },
+                        { id: "cc_sandwich_tac_chicken", name: "Sandwich Tac Chicken", price: 21 },
+                        { id: "cc_sandwich_hamburger", name: "Sandwich Hamburger", price: 21 },
+                        { id: "cc_sandwich_chicken_burger", name: "Sandwich Chicken Burger", price: 18 },
+                        { id: "cc_sandwich_falafel", name: "Sandwich Falafel (végétarien)", price: 12 }
+                    ],
+                    "Desserts & Boissons": [
+                        { id: "cc_mehalabila", name: "Mehalabila (pudding au riz libanais)", price: 10 },
+                        { id: "cc_eau_grande", name: "Grande bouteille d'eau (1.5L)", price: 12 },
+                        { id: "cc_bio_fruta", name: "Bio Fruta (33cl)", price: 10 },
+                        { id: "cc_pepsi", name: "Pepsi (33cl)", price: 10 },
+                        { id: "cc_eau_petite", name: "Petite bouteille d'eau (50cl)", price: 7 }
+                    ]
+                },
+                "Shawarma's House": {
+                    "Shawarma": [
+                        { id: "sh_arabia_viande", name: "Shawarma Viande Hachée Maxi", price: 45 },
+                        { id: "sh_mix_plat", name: "Shawarma Mix Plat", price: 45 },
+                        { id: "sh_mixte", name: "Shawarma Mixte", price: 35 },
+                        { id: "sh_viande_hachee", name: "Shawarma Viande Hachée", price: 35 },
+                        { id: "sh_chicken_plat", name: "Shawarma Chicken Plat", price: 35 },
+                        { id: "sh_arabia_chicken", name: "Shawarma Chicken", price: 25 },
+                        { id: "sh_chicken_maxi", name: "Shawarma Chicken Maxi", price: 35 },
+                    ],
+                    "Salades": [
+                        { id: "sh_salade_crevette", name: "Salade Crevette", price: 40 },
+                        { id: "sh_salade_special", name: "Salade Spécial", price: 40 },
+                        { id: "sh_salade_cesar", name: "Salade César", price: 30 },
+                        { id: "sh_salade_nicoise", name: "Salade Niçoise", price: 30 },
+                        { id: "sh_salade_marocaine", name: "Salade Marocaine", price: 25 },
+                        { id: "sh_salade_russe", name: "Salade Russe", price: 25 },
+                        { id: "sh_salade_house", name: "Salade House", price: 35 }
+                    ],
+                    "Extras & Accompagnements": [
+                        { id: "sh_frites_extra", name: "Frites (Extra)", price: 10 },
+                        { id: "sh_potatoes", name: "Potatoes", price: 15 },
+                    ],
+                    "Pizzas": [
+                        { id: "sh_pizza_royale", name: "Pizza Royale", price: 55 },
+                        { id: "sh_pizza_4_saisons", name: "Pizza 4 Saisons", price: 45 },
+                        { id: "sh_pizza_fruit_mer", name: "Pizza Fruit de Mer", price: 50 },
+                        { id: "sh_pizza_chicken_shawarma", name: "Pizza Chicken Shawarma", price: 40 },
+                        { id: "sh_pizza_chicken_crispy", name: "Pizza Chicken Crispy", price: 40 },
+                        { id: "sh_pizza_mexicaine", name: "Pizza Mexicaine", price: 45 },
+                        { id: "sh_pizza_americaine", name: "Pizza Américaine", price: 45 },
+                        { id: "sh_pizza_chicken_normal", name: "Pizza Chicken Normal", price: 40 },
+                        { id: "sh_pizza_dinde_fumee", name: "Pizza Dinde Fumée", price: 40 },
+                        { id: "sh_pizza_champignons", name: "Pizza Champignons", price: 40 },
+                        { id: "sh_pizza_thon", name: "Pizza Thon", price: 40 },
+                        { id: "sh_pizza_4_fromages", name: "Pizza 4 Fromages", price: 40 },
+                        { id: "sh_pizza_margherita", name: "Pizza Margherita", price: 30 },
+                        { id: "sh_pizza_bolognaise", name: "Pizza Bolognaise", price: 40 }
+                    ],
+                    "Plats principaux": [
+                        { id: "sh_plat_viande_hachee", name: "Plat Viande Hachée", price: 55 },
+                        { id: "sh_plat_foie", name: "Plat Foie", price: 55 },
+                        { id: "sh_plat_chicken", name: "Plat Chicken", price: 50 },
+                        { id: "sh_plat_tortilla_special", name: "Plat Tortilla Special", price: 50 },
+                    ],
+                    "Tacos": [
+                        { id: "sh_tacos_crispy_xl", name: "Tacos Chicken Crispy XL", price: 45 },
+                        { id: "sh_tacos_mix", name: "Tacos Mix", price: 38 },
+                        { id: "sh_tacos_cordon_bleu", name: "Tacos Cordon Bleu", price: 32 },
+                        { id: "sh_tacos_chicken_normal", name: "Tacos Chicken Normal", price: 28 },
+                        { id: "sh_tacos_chicken_crispy", name: "Tacos Chicken Crispy", price: 28 },
+                        { id: "sh_tacos_nuggets", name: "Tacos Nuggets", price: 28 }
+                    ],
+                    "Burgers": [
+                        { id: "sh_chicken_burger_crispy_xl", name: "Chicken Burger Crispy XL", price: 40 },
+                        { id: "sh_beef_burger_xl", name: "Beef Burger XL", price: 40 },
+                        { id: "sh_burger_mixte", name: "Burger Mixte", price: 35 },
+                        { id: "sh_beef_burger_normal", name: "Beef Burger Normal", price: 30 },
+                        { id: "sh_chicken_burger_crispy", name: "Chicken Burger Crispy", price: 28 }
+                    ],
+                    "Sandwiches & Paninis": [
+                        { id: "sh_sandwich_viande", name: "Sandwich Viande", price: 30 },
+                        { id: "sh_sandwich_foie", name: "Sandwich Foie", price: 32 },
+                        { id: "sh_sandwich_crevette", name: "Sandwich Crevette", price: 30 },
+                        { id: "sh_sandwich_poisson", name: "Sandwich Poisson", price: 35 },
+                        { id: "sh_sandwich_special_mix", name: "Sandwich Spécial Mix", price: 25 },
+                        { id: "sh_sandwich_viande_hachee", name: "Sandwich Viande Hachée", price: 25 },
+                        { id: "sh_sandwich_saucisse", name: "Sandwich Saucisse", price: 25 },
+                        { id: "sh_sandwich_francesa", name: "Sandwich Francesa", price: 20 },
+                        { id: "sh_sandwich_tortilla_special", name: "Sandwich Tortilla Spécial", price: 25 },
+                        { id: "sh_sandwich_special", name: "Sandwich Spécial", price: 25 },
+                        { id: "sh_sandwich_chicken", name: "Sandwich Chicken", price: 23 },
+                        { id: "sh_sandwich_foie_poulet", name: "Sandwich Foie Poulet", price: 23 },
+                        { id: "sh_sandwich_normal", name: "Sandwich Normal", price: 15 },
+                        { id: "sh_sandwich_tortilla", name: "Sandwich Tortilla", price: 18 },
+                        { id: "sh_panini_mer", name: "Panini Fruit de Mer", price: 40 },
+                        { id: "sh_panini_viande_hachee", name: "Panini Viande Hachée", price: 35 },
+                        { id: "sh_panini_chicken", name: "Panini Chicken", price: 30 }
+                    ],
+                    "Desserts": [
+                        { id: "sh_san_sebastian", name: "San Sebastian", price: 38 },
+                        { id: "sh_salade_fruits", name: "Salade Fruits", price: 23 },
+                        { id: "sh_panna_cotta", name: "Panna Cotta", price: 23 },
+                        { id: "sh_tarte_citron", name: "Tarte Citron", price: 23 }
+                    ]
+                },
+                "Fuji Wara": {
+                    "SOUPES": [
+                        { id: "fw_soup_miso", name: "Soupe Miso", price: 30 },
+                        { id: "fw_soup_tori", name: "Soupe Tori", price: 35 },
+                        { id: "fw_soup_soba", name: "Soupe Soba", price: 45 },
+                        { id: "fw_soup_fuji", name: "Soupe Fuji", price: 49 },
+                    ],
+                    "NEMS (6 pièces)": [
+                        { id: "fw_nem_veg", name: "Nems Végétarien", price: 35 },
+                        { id: "fw_nem_from", name: "Nems Fromage", price: 45 },
+                        { id: "fw_nem_poul", name: "Nems Poulet", price: 50 },
+                        { id: "fw_nem_boeuf", name: "Nems Bœuf", price: 55 },
+                        { id: "fw_nem_saum", name: "Nems Saumon", price: 55 },
+                        { id: "fw_nem_mer", name: "Nems Fruits de mer", price: 59 },
+                        { id: "fw_nem_mix", name: "Nems Mixte", price: 59 },
+                    ],
+                    "SALADES": [
+                        { id: "fw_sal_veg", name: "Salade Végétarien", price: 30 },
+                        { id: "fw_sal_tori", name: "Salade Tori karaage", price: 45 },
+                        { id: "fw_sal_ebi", name: "Salade Ebi", price: 49 },
+                        { id: "fw_sal_mex", name: "Salade Mexicali", price: 49 },
+                        { id: "fw_sal_sak", name: "Salade Sakana", price: 49 },
+                        { id: "fw_sal_kani", name: "Salade Kani", price: 55 },
+                        { id: "fw_sal_fuji", name: "Salade Fuji", price: 65 },
+                    ],
+                    "POKÉ": [
+                        { id: "fw_poke_tori", name: "Poké Tori", price: 45 },
+                        { id: "fw_poke_ebi", name: "Poké Ebi", price: 47 },
+                        { id: "fw_poke_saum", name: "Poké Saumon", price: 49 },
+                        { id: "fw_poke_exo", name: "Poké Exotique", price: 55 },
+                        { id: "fw_poke_fuji", name: "Poké Fuji", price: 65 },
+                    ],
+                    "TARTARE": [
+                        { id: "fw_tar_ebi1", name: "Tartare Ebi", price: 43 },
+                        { id: "fw_tar_saum1", name: "Tartare Saumon", price: 43 },
+                        { id: "fw_tar_crobe1", name: "Tartare Crobé", price: 45 },
+                        { id: "fw_tar_fuji1", name: "Tartare Fuji", price: 45 },
+                        { id: "fw_tar_saum2", name: "Tartare Saumon", price: 47 },
+                        { id: "fw_tar_crobe2", name: "Tartare Crobé", price: 47 },
+                        { id: "fw_tar_fuji2", name: "Tartare Fuji", price: 49 },
+                        { id: "fw_tar_saum3", name: "Tartare Saumon", price: 49 },
+                    ],
+                    "NIGURI (2 pièces)": [
+                        { id: "fw_nig_sur", name: "Niguri Surimi", price: 27 },
+                        { id: "fw_nig_ebi", name: "Niguri Ebi", price: 30 },
+                        { id: "fw_nig_sau", name: "Niguri Saumon", price: 35 },
+                        { id: "fw_nig_ang", name: "Niguri Anguille", price: 39 },
+                    ],
+                    "SASHIMI (5 pièces)": [
+                        { id: "fw_sash_saum", name: "Sashimi Saumon", price: 40 },
+                    ],
+                    "MAKI": [
+                        { id: "fw_mak_conc", name: "Maki Concombre", price: 19 },
+                        { id: "fw_mak_avoc", name: "Maki Avocat", price: 25 },
+                        { id: "fw_mak_sur", name: "Maki Surimi", price: 25 },
+                        { id: "fw_mak_ebi", name: "Maki Ebi", price: 25 },
+                        { id: "fw_mak_saum", name: "Maki Saumon", price: 25 },
+                        { id: "fw_mak_saum_av", name: "Maki Saumon avocat", price: 29 },
+                        { id: "fw_mak_ang", name: "Maki Anguille", price: 40 },
+                    ],
+                    "CALIFORNIA ROLLS": [
+                        { id: "fw_cal_class", name: "California Classic", price: 27 },
+                        { id: "fw_cal_cash", name: "California Casher", price: 30 },
+                        { id: "fw_cal_ses", name: "California Sesame", price: 30 },
+                        { id: "fw_cal_phil", name: "California Philadelphia", price: 35 },
+                        { id: "fw_cal_ebf", name: "California Ebi fry", price: 35 },
+                        { id: "fw_cal_tigre", name: "California Tigre", price: 41 },
+                        { id: "fw_cal_r_sau", name: "California Rouleau saumon", price: 41 },
+                        { id: "fw_cal_r_cr", name: "California Rouleau crabe", price: 41 },
+                        { id: "fw_cal_arc", name: "California Arc-en-ciel", price: 41 },
+                        { id: "fw_cal_norv", name: "California Norvégien", price: 41 },
+                        { id: "fw_cal_ny", name: "California New York", price: 45 },
+                        { id: "fw_cal_supr", name: "California Supreme", price: 45 },
+                    ],
+                    "SPÉCIAUX ROLLS": [
+                        { id: "fw_sp_dete", name: "Rouleau d'été", price: 39 },
+                        { id: "fw_sp_tokyo", name: "Tokyo", price: 39 },
+                        { id: "fw_sp_summer", name: "Summer", price: 39 },
+                        { id: "fw_sp_prim", name: "Primavera", price: 39 },
+                        { id: "fw_sp_kani", name: "Kani", price: 45 },
+                        { id: "fw_sp_drag", name: "Dragon", price: 45 },
+                        { id: "fw_sp_cat", name: "Caterpillar", price: 45 },
+                        { id: "fw_sp_spider", name: "Spider", price: 45 },
+                        { id: "fw_sp_fuji", name: "Fuji", price: 69 }
+                    ],
+                    "FRY ROLLS": [
+                        { id: "fw_fry_ebi", name: "Fry ebi fry", price: 35 },
+                        { id: "fw_fry_crunch", name: "Crunchy", price: 35 },
+                        { id: "fw_fry_kani", name: "Kani fry", price: 35 },
+                        { id: "fw_fry_shake", name: "Shake tempura", price: 37 },
+                        { id: "fw_fry_dragon", name: "Dragon eye", price: 40 },
+                        { id: "fw_fry_casab", name: "Casablanca fry", price: 40 },
+                        { id: "fw_fry_salamon", name: "Salamon fry", price: 40 },
+                        { id: "fw_fry_pizza", name: "Pizza sushi", price: 45 },
+                        { id: "fw_fry_aro", name: "Aromaki pané", price: 50 },
+                        { id: "fw_fry_japy", name: "Japy crevette", price: 63 },
+                        { id: "fw_fry_japy_t", name: "Japy tempura", price: 65 }
+                    ],
+                    "AROMAKI (6 pièces)": [
+                        { id: "fw_aro_saum", name: "Aromaki Saumon", price: 45 },
+                        { id: "fw_aro_crev", name: "Aromaki Crevette", price: 45 },
+                        { id: "fw_aro_crabe", name: "Aromaki Crabe", price: 45 },
+                        { id: "fw_aro_evora", name: "Aromaki Evora", price: 47 },
+                        { id: "fw_aro_lagos", name: "Aromaki Lagos", price: 47 },
+                        { id: "fw_aro_baroo", name: "Aromaki Barooga", price: 47 },
+                        { id: "fw_aro_exo", name: "Aromaki Exotique", price: 65 },
+                        { id: "fw_aro_trop", name: "Aromaki Tropical", price: 65 }
+                    ],
+                    "PLATS": [
+                        { id: "fw_plat_poul", name: "Poulet pané", price: 55 },
+                        { id: "fw_plat_pfry", name: "Poulet fry", price: 59 },
+                        { id: "fw_plat_crev_p", name: "Crevette pané", price: 59 },
+                        { id: "fw_plat_crev_t", name: "Crevette tempura", price: 65 },
+                        { id: "fw_plat_saum_ad", name: "Saumon aigre-doux", price: 65 },
+                        { id: "fw_plat_crev_cal", name: "Crevette calamar aigre-doux", price: 69 }
+                    ],
+                    "BROCHETTES": [
+                        { id: "fw_bro_tsuk", name: "Tsukune", price: 49 },
+                        { id: "fw_bro_poulet", name: "Poulet", price: 52 },
+                        { id: "fw_bro_boeuf_f", name: "Bœuf au fromage", price: 59 },
+                        { id: "fw_bro_ebi", name: "Ebi", price: 59 },
+                        { id: "fw_bro_saum", name: "Saumon", price: 60 },
+                        { id: "fw_bro_bf_pan", name: "Bœuf au fromage pané", price: 65 },
+                        { id: "fw_bro_mixte", name: "Mixte", price: 65 }
+                    ],
+                    "NOODLES": [
+                        { id: "fw_nod_veg", name: "Noodles Végétarien", price: 35 },
+                        { id: "fw_nod_poulet", name: "Noodles Poulet", price: 55 },
+                        { id: "fw_nod_boeuf", name: "Noodles Bœuf", price: 59 },
+                        { id: "fw_nod_crev", name: "Noodles Crevette", price: 65 },
+                        { id: "fw_nod_saum", name: "Noodles Saumon", price: 65 },
+                        { id: "fw_nod_mer", name: "Noodles Fruits de mer", price: 65 },
+                        { id: "fw_nod_mix", name: "Noodles Mixte", price: 69 }
+                    ],
+                    "RIZ CANTONAIS": [
+                        { id: "fw_riz_veg", name: "Riz Végétarien", price: 35 },
+                        { id: "fw_riz_poulet", name: "Riz Poulet", price: 55 },
+                        { id: "fw_riz_boeuf", name: "Riz Bœuf", price: 59 },
+                        { id: "fw_riz_crev", name: "Riz Crevette", price: 65 },
+                        { id: "fw_riz_saum", name: "Riz Saumon", price: 65 },
+                        { id: "fw_riz_mer", name: "Riz Fruits de mer", price: 65 },
+                        { id: "fw_riz_mix", name: "Riz Mixte", price: 69 }
+                    ],
+                    "PLATS THAI": [
+                        { id: "fw_thai_ch_bf", name: "Chop suey au bœuf", price: 72 },
+                        { id: "fw_thai_p_thai", name: "Poulet Thai", price: 72 },
+                        { id: "fw_thai_p_ananas", name: "Poulet à l'ananas", price: 72 },
+                        { id: "fw_thai_p_leg", name: "Poulet aux légumes", price: 72 },
+                        { id: "fw_thai_bf_ch", name: "Sauté de bœuf aux champignons", price: 72 },
+                        { id: "fw_thai_p_coco", name: "Poulet au poivron & lait de coco", price: 72 },
+                        { id: "fw_thai_bf_ging", name: "Sauté de bœuf au gingembre & lait de coco", price: 72 },
+                        { id: "fw_thai_mix_mer", name: "Mixture fruits de mer", price: 82 }
+                    ],
+                    "DESSERTS (premiers)": [
+                        { id: "fw_des_tira", name: "Tiramisu", price: 38 },
+                        { id: "fw_des_cheese", name: "Cheese cake", price: 40 },
+                        { id: "fw_des_fondant", name: "Fondant au chocolat", price: 45 },
+                        { id: "fw_des_bano", name: "Banofie pie", price: 38 }
+                    ],
+                    "JUS": [
+                        { id: "fw_jus_orange", name: "Jus Orange", price: 27 },
+                        { id: "fw_jus_ging", name: "Jus Gingembre", price: 33 },
+                        { id: "fw_jus_citron", name: "Jus Citron", price: 33 }
+                    ],
+                    "BOISSONS": [
+                        { id: "fw_bo_soda", name: "Soda", price: 15 },
+                        { id: "fw_bo_eau_05", name: "Eau minérale 0,5L", price: 12 },
+                        { id: "fw_bo_eau_15", name: "Eau minérale 1,5L", price: 18 },
+                        { id: "fw_bo_eau_gaze", name: "Eau gazeuse", price: 15 },
+                        { id: "fw_bo_cafe", name: "Café", price: 15 }
+                    ],
+                },
+                "Lahipica": {    
+                    "PIZZA": [
+                        { id: "fw_piz_mar_g", name: "Pizza marinera (Grande)", price: 45 },
+                        { id: "fw_piz_mar_m", name: "Pizza marinera (Moyenne)", price: 35 },
+                        { id: "fw_piz_mex_g", name: "Pizza mexicaine (Grande)", price: 40 },
+                        { id: "fw_piz_mex_m", name: "Pizza mexicaine (Moyenne)", price: 30 },
+                        { id: "fw_piz_hip_g", name: "Pizza La Hipica (Grande)", price: 50 },
+                        { id: "fw_piz_hip_m", name: "Pizza La Hipica (Moyenne)", price: 40 },
+                        { id: "fw_piz_4s_g", name: "Pizza 4 saisons (Grande)", price: 45 },
+                        { id: "fw_piz_4s_m", name: "Pizza 4 saisons (Moyenne)", price: 35 },
+                        { id: "fw_piz_haw_g", name: "Pizza hawaienne (Grande)", price: 40 },
+                        { id: "fw_piz_haw_m", name: "Pizza hawaienne (Moyenne)", price: 30 },
+                        { id: "fw_piz_4f_g", name: "Pizza 4 fromage (Grande)", price: 40 },
+                        { id: "fw_piz_4f_m", name: "Pizza 4 fromage (Moyenne)", price: 30 },
+                        { id: "fw_piz_pou_g", name: "Pizza poulet (Grande)", price: 35 },
+                        { id: "fw_piz_pou_m", name: "Pizza poulet (Moyenne)", price: 25 },
+                        { id: "fw_piz_vh_g", name: "Pizza V.H (Grande)", price: 45 },
+                        { id: "fw_piz_vh_m", name: "Pizza V.H (Moyenne)", price: 35 },
+                        { id: "fw_piz_dq_g", name: "Pizza double quesso (Grande)", price: 35 },
+                        { id: "fw_piz_dq_m", name: "Pizza double quesso (Moyenne)", price: 25 },
+                        { id: "fw_piz_marg_g", name: "Pizza margherita (Grande)", price: 30 },
+                        { id: "fw_piz_marg_m", name: "Pizza margherita (Moyenne)", price: 20 },
+                        { id: "fw_piz_thon_g", name: "Pizza thon (Grande)", price: 35 },
+                        { id: "fw_piz_thon_m", name: "Pizza thon (Moyenne)", price: 25 },
+                        { id: "fw_piz_veg_g", name: "Pizza végétarienne (Grande)", price: 35 },
+                        { id: "fw_piz_veg_m", name: "Pizza végétarienne (Moyenne)", price: 25 },
+                        { id: "fw_piz_roy_g", name: "Pizza royal (Grande)", price: 50 },
+                        { id: "fw_piz_roy_m", name: "Pizza royal (Moyenne)", price: 40 },
+                        { id: "fw_piz_cha_g", name: "Pizza champignon (Grande)", price: 35 },
+                        { id: "fw_piz_cha_m", name: "Pizza champignon (Moyenne)", price: 25 },
+                        { id: "fw_piz_pip_g", name: "Pizza pipironi (Grande)", price: 45 },
+                        { id: "fw_piz_pip_m", name: "Pizza pipironi (Moyenne)", price: 35 }
+                    ],
+                    "AUTRE PLAT": [
+                        { id: "fw_apl_lazagne", name: "Lazagne", price: 35 }
+                    ],
+                    "POISSONS / FRITURES": [
+                        { id: "fw_p_fri_plancha", name: "Friture à la plancha", price: 120 },
+                        { id: "fw_p_calamar", name: "Calamar", price: 50 },
+                        { id: "fw_p_friture", name: "Friture", price: 60 },
+                        { id: "fw_p_espad_gr", name: "Espadon grillé", price: 80 },
+                        { id: "fw_p_espad_reg", name: "Espadon regamonte", price: 100 },
+                        { id: "fw_p_pilpil", name: "Pilpil regamonte", price: 80 },
+                        { id: "fw_p_pae_spec", name: "Paella spéciale", price: 65 },
+                        { id: "fw_p_pae_norm", name: "Paella normale", price: 20 },
+                        { id: "fw_p_gamba", name: "Gamba", price: 80 },
+                        { id: "fw_p_merlan", name: "Merlan", price: 60 },
+                        { id: "fw_p_sole", name: "Sole G.F", price: 80 },
+                        { id: "fw_p_g_pilpil", name: "Gamba pilpil", price: 50 },
+                        { id: "fw_p_croq_pois", name: "Croquette poisson", price: 40 },
+                        { id: "fw_p_croq_from", name: "Croquette fromage", price: 32 },
+                        { id: "fw_p_soup_gr", name: "Soupe (Grande)", price: 25 },
+                        { id: "fw_p_soup_pe", name: "Soupe (Petite)", price: 15 },
+                        { id: "fw_p_anchois", name: "Anchois", price: 30 },
+                        { id: "fw_p_taj_poiss", name: "Tajine poisson", price: 80 }
+                    ],
+                    "TACOS XL": [
+                        { id: "fw_tac_poulet", name: "Tacos poulet", price: 30 },
+                        { id: "fw_tac_vh", name: "Tacos V.H (viande hachée)", price: 30 },
+                        { id: "fw_tac_chicken", name: "Tacos Chicken", price: 32 },
+                        { id: "fw_tac_mixte", name: "Tacos mixte", price: 30 },
+                        { id: "fw_tac_hipica", name: "Tacos La Hipica", price: 40 },
+                        { id: "fw_tac_nugget", name: "Tacos Nuggets", price: 32 },
+                        { id: "fw_tac_poiss", name: "Tacos Poisson", price: 35 },
+                        { id: "fw_tac_gratini", name: "Tacos gratini", price: 40 }
+                    ],
+                    "CHAWARMA": [
+                        { id: "fw_chaw_plat", name: "Chawarma plat", price: 35 },
+                        { id: "fw_chaw_double", name: "Chawarma Double + frites", price: 27 },
+                        { id: "fw_chaw_quesso", name: "Chawarma Quesso + frites", price: 25 }
+                    ],
+                    "SANDWICHS": [
+                        { id: "fw_snd_norm_g", name: "Sandwich normal (Grand)", price: 17 },
+                        { id: "fw_snd_norm_p", name: "Sandwich normal (Petit)", price: 9 },
+                        { id: "fw_snd_tort_g", name: "Sandwich tortilla (Grand)", price: 20 },
+                        { id: "fw_snd_tort_p", name: "Sandwich tortilla (Petit)", price: 11 },
+                        { id: "fw_snd_viand_g", name: "Sandwich viande (Grand)", price: 28 },
+                        { id: "fw_snd_viand_p", name: "Sandwich viande (Petit)", price: 17 },
+                        { id: "fw_snd_poul_g", name: "Sandwich poulet (Grand)", price: 28 },
+                        { id: "fw_snd_poul_p", name: "Sandwich poulet (Petit)", price: 17 },
+                        { id: "fw_snd_vh_g", name: "Sandwich V.H (Grand)", price: 28 },
+                        { id: "fw_snd_vh_p", name: "Sandwich V.H (Petit)", price: 17 },
+                        { id: "fw_snd_foie_g", name: "Sandwich Foie (Grand)", price: 28 },
+                        { id: "fw_snd_foie_p", name: "Sandwich Foie (Petit)", price: 17 },
+                        { id: "fw_snd_spec_g", name: "Sandwich spécial (Grand)", price: 28 },
+                        { id: "fw_snd_spec_p", name: "Sandwich spécial (Petit)", price: 17 },
+                        { id: "fw_snd_pois_g", name: "Sandwich poisson (Grand)", price: 30 },
+                        { id: "fw_snd_pois_p", name: "Sandwich poisson (Petit)", price: 22 },
+                        { id: "fw_snd_tortf_g", name: "Tortilla francesa (Grand)", price: 25 },
+                        { id: "fw_snd_tortf_p", name: "Tortilla francesa (Petit)", price: 13 },
+                        { id: "fw_snd_torts_g", name: "Tortilla spécial (Grand)", price: 30 },
+                        { id: "fw_snd_torts_p", name: "Tortilla spécial (Petit)", price: 17 }
+                    ],
+                    "BOISSONS (supplémentaires)": [
+                        { id: "fw_boi_carotte", name: "Jus de carotte", price: 7 },
+                        { id: "fw_boi_coca", name: "Coca Cola", price: 10 },
+                        { id: "fw_boi_eau_gr", name: "Eau minérale (Grande)", price: 10 },
+                        { id: "fw_boi_eau_pt", name: "Eau minérale (Petite)", price: 5 },
+                        { id: "fw_boi_citron", name: "Jus de citron", price: 7 },
+                        { id: "fw_boi_peche", name: "Jus de pêche", price: 7 },
+                        { id: "fw_boi_canette", name: "Coca Cola canette", price: 6 }
+                    ],
+                    "SALADES (supplémentaires)": [
+                        { id: "fw_sal_mer", name: "Salade fruits de mer", price: 40 },
+                        { id: "fw_sal_avoc", name: "Salade avocat", price: 40 },
+                        { id: "fw_sal_gamba", name: "Cocktail gamba crevette", price: 40 },
+                        { id: "fw_sal_var", name: "Salade variée", price: 15 },
+                        { id: "fw_sal_trop_l", name: "Salade tropical (Format L)", price: 40 },
+                        { id: "fw_sal_trop_xl", name: "Salade tropical (Format XL)", price: 60 },
+                        { id: "fw_sal_arabe", name: "Salade arabe", price: 10 },
+                        { id: "fw_sal_rolex_l", name: "Salade rolex (Format L)", price: 40 },
+                        { id: "fw_sal_rolex_xl", name: "Salade rolex (Format XL)", price: 60 },
+                        { id: "fw_sal_spec", name: "Salade spécial", price: 6 },
+                        { id: "fw_sal_hip_l", name: "Salade la Hipica (Format L)", price: 30 },
+                        { id: "fw_sal_hip_xl", name: "Salade la Hipica (Format XL)", price: 60 }
+                    ],
+                    "DESSERTS (supplémentaires)": [
+                        { id: "fw_des_spec", name: "Dessert spécial", price: 50 },
+                        { id: "fw_des_t_cit", name: "Tarte citron", price: 15 },
+                        { id: "fw_des_t_cit_f", name: "Tarte citron + Fruit", price: 20 },
+                        { id: "fw_des_fr_sais", name: "Fruit de saison", price: 20 },
+                        { id: "fw_des_sal_fr", name: "Salade de fruits", price: 20 },
+                        { id: "fw_des_natil", name: "Natillas", price: 10 },
+                        { id: "fw_des_flan_f", name: "Flan d'oeufs + Fruit", price: 15 },
+                        { id: "fw_des_flan", name: "Flan d'oeufs", price: 10 },
+                        { id: "fw_des_flan_n", name: "Flan normal", price: 5 },
+                        { id: "fw_des_flan_nf", name: "Flan normal + Fruit", price: 10 },
+                        { id: "fw_des_flan_a", name: "Flan Amandes", price: 10 }
+                    ]
+                },
+                "Sombara Chicken": {
+                    "Tacos": [
+                        { id: "sb_tacos_pizza", name: "Tacos Pizza (Pepperoni, frites, fromage, sauce tomate)", price: 35 },
+                        { id: "sb_tacos_cordon_bleu", name: "Tacos Cordon Bleu (Poulet pané, frites, dinde, fromage)", price: 34 },
+                        { id: "sb_tacos_sombara", name: "Tacos Sombara (Signature spéciale Sombara)", price: 34 },
+                        { id: "sb_tacos_mix", name: "Tacos Mix (Viande de bœuf, frites, poulet, épices, sauce)", price: 35 },
+                        { id: "sb_tacos_viande", name: "Tacos Viande (Viande de bœuf hachée, frites, épices, cheddar)", price: 32 },
+                        { id: "sb_tacos_francais", name: "Tacos Français (Poulet rôti, frites, crème fraîche, oignons caramélisés)", price: 35 },
+                        { id: "sb_tacos_india", name: "Tacos India (Poulet tikka, frites, épices indiennes, sauce yaourt)", price: 34 },
+                        { id: "sb_tacos_marocain", name: "Tacos Marocain (Poulet aux épices, frites, abricots secs, sauce yaourt)", price: 33 },
+                        { id: "sb_tacos_chicken", name: "Tacos Chicken (Poulet grillé, frites, épices, sauce)", price: 35 },
+                        { id: "sb_tacos_fish", name: "Tacos Fish (Filets de poisson, frites, chapelure, sauce)", price: 30 },
+                        { id: "sb_tacos_merguez", name: "Tacos Merguez (Saucisse merguez, frites, épices, sauce)", price: 32 },
+                        { id: "sb_tacos_steak", name: "Tacos Steak (Steak de poulet, frites, sauce)", price: 38 },
+                        { id: "sb_tacos_nuggets", name: "Tacos Nuggets (Nuggets de poulet, frites, fromage, sauce)", price: 33 }
+                    ],
+                    "Sandwichs & Paninis": [
+                        { id: "sb_panini_forestier", name: "Panini Forestier (Poulet mariné, frites, champignons sautés, crème fraîche)", price: 26 },
+                        { id: "sb_sandwich_sesam", name: "Sandwich Sesam (Poulet grillé, frites, sauce sésame, concombre)", price: 25 },
+                        { id: "sb_sandwich_fermier", name: "Sandwich Fermier (Poulet rôti, frites, mayonnaise maison, crudités)", price: 34 },
+                        { id: "sb_sandwich_reco", name: "Sandwich Reco (Viande de bœuf, frites, sauce barbecue, oignons)", price: 34 },
+                        { id: "sb_sandwich_latinos", name: "Sandwich Latinos (Saucisse chorizo, frites, guacamole, sauce piquante)", price: 34 },
+                        { id: "sb_sandwich_pakito", name: "Sandwich Pakito (Jambon, frites, fromage fondant, sauce)", price: 34 },
+                        { id: "sb_sandy_fish", name: "Sandy Fish (Filets de poisson, frites, sauce tartare, salade croquante)", price: 34 },
+                        { id: "sb_panini_kefta", name: "Panini Kefta (Viande de kefta épicée, frites, fromage, sauce yaourt)", price: 26 }
+                    ],
+                    "Burgers": [
+                        { id: "sb_volcano_burger", name: "Volcano Burger (Steak haché épicé, frites, sauce piquante, fromage)", price: 33 },
+                        { id: "sb_baps_burger", name: "Baps Burger (Viande hachée, frites, sauce barbecue, oignons croustillants)", price: 30 },
+                        { id: "sb_fish_burger", name: "Fish Burger (Filet de poisson pané, frites, sauce tartare, salade)", price: 26 },
+                        { id: "sb_cheese_burger", name: "Cheese Burger (Steak haché, frites, fromage, sauce ketchup, salade)", price: 26 },
+                        { id: "sb_mexicano_burger", name: "Mexicano Burger (Steak haché, frites, guacamole, sauce salsa, piments)", price: 25 },
+                        { id: "sb_chicken_burger", name: "Chicken Burger (Poulet pané, frites, sauce mayonnaise, salade)", price: 25 },
+                        { id: "sb_egg_burger", name: "Egg Burger (Steak haché, frites, œuf au plat, sauce mayonnaise)", price: 26 }
+                    ],
+                    "Wraps": [
+                        { id: "sb_wrap_mix_grilled", name: "Wrap Mix Grilled (Poulet grillé, viande de bœuf, frites, sauce barbecue, légumes)", price: 27 },
+                        { id: "sb_wrap_oriental", name: "Wrap L'Oriental (Poulet mariné, frites, sauce tahini, légumes frais)", price: 26 },
+                        { id: "sb_fish_wrap", name: "Fish Wrap (Filet de poisson pané, frites, sauce tartare, salade)", price: 26 },
+                        { id: "sb_wrap_shami", name: "Wrap Shami (Viande hachée, frites, sauce yaourt, légumes grillés)", price: 27 }
+                    ],
+                    "Kibadi": [
+                        { id: "sb_kibadi_poulet", name: "Kibadi Poulet (Poulet mariné, frites, épices orientales)", price: 27 },
+                        { id: "sb_kibadi_kefta", name: "Kibadi Kefta (Viande hachée épicée, frites, sauce yaourt)", price: 28 },
+                        { id: "sb_kibadi_mix", name: "Kibadi Mix (Mélange viande hachée et poulet, frites, épices, sauce)", price: 28 },
+                        { id: "sb_kibadi_kebda", name: "Kibadi Kebda (Foie, frites, épices)", price: 25 }
+                    ],
+                    "Salades": [
+                        { id: "sb_salade_mexicaine", name: "Salade Mexicaine", price: 16 },
+                        { id: "sb_salade_crispy", name: "Salade Crispy", price: 13 },
+                        { id: "sb_salade_pates", name: "Salade de Pâtes", price: 14 }
+                    ],
+                    "Pizzas": [
+                        { id: "sb_pizza_sombara", name: "Pizza Sombara (Sauce tomate, mélange de viandes, légumes, mozzarella)", price: 43 },
+                        { id: "sb_pizza_fruits_mer", name: "Pizza Fruits de Mer (Sauce tomate, fruits de mer, mozzarella)", price: 42 },
+                        { id: "sb_pizza_4_saisons", name: "Pizza 4 Saisons (Sauce tomate, jambon, champignons, artichauts, olives, mozzarella)", price: 40 },
+                        { id: "sb_pizza_bolognaise", name: "Pizza Bolognaise (Viande hachée, sauce bolognaise, mozzarella)", price: 37 },
+                        { id: "sb_pizza_thon", name: "Pizza Thon (Sauce tomate, thon, oignons, mozzarella)", price: 32 },
+                        { id: "sb_pizza_margherita", name: "Pizza Margherita (Sauce tomate, mozzarella, basilic frais)", price: 28 }
+                    ],
+                    "Desserts": [
+                        { id: "sb_yaourt_fruits", name: "Yaourt aux Fruits", price: 10 },
+                        { id: "sb_tiramisu", name: "Tiramisu", price: 10 }
+                    ],
+                    "Boissons": [
+                        { id: "sb_7up", name: "7up (33cl)", price: 13 },
+                        { id: "sb_pepsi_zero", name: "Pepsi Zero (33cl)", price: 13 },
+                        { id: "sb_mirinda_pomme", name: "Mirinda Pomme (33cl)", price: 13 },
+                        { id: "sb_mirinda_tropical", name: "Mirinda Tropical (33cl)", price: 13 },
+                        { id: "sb_pepsi_classique", name: "Pepsi Classique (33cl)", price: 13 }
+                    ]
+                },
+                "Burger King": {
+                    "Menus": [
+                        { id: "bk_menu_triple_whopper_cheese", name: "Menu Triple Whopper Cheese", price: 100 },
+                        { id: "bk_menu_double_steakhouse_beef", name: "Menu Double Steakhouse Beef", price: 96 },
+                        { id: "bk_menu_double_whopper", name: "Menu Double Whopper", price: 91 },
+                        { id: "bk_menu_chicken_royal", name: "Menu Chicken Royal", price: 77 },
+                        { id: "bk_menu_big_king_xxl", name: "Menu Big King XXL", price: 70 }
+                    ],
+                    "Burgers": [
+                        { id: "bk_whopper", name: "Whopper", price: 48 },
+                        { id: "bk_big_king_beef", name: "Big King Beef", price: 51 },
+                        { id: "bk_beef_royal", name: "Beef Royal", price: 59 },
+                        { id: "bk_chicken_royal", name: "Chicken Royal", price: 62 },
+                        { id: "bk_chili_cheese_beef", name: "Chili Cheese Beef", price: 64 },
+                        { id: "bk_chili_cheese_chicken", name: "Chili Cheese Chicken", price: 64 },
+                        { id: "bk_steakhouse_chicken", name: "Steakhouse Chicken", price: 74 },
+                        { id: "bk_double_chicken_royal", name: "Double Chicken Royal", price: 76 },
+                        { id: "bk_chicken_crispy", name: "Chicken Crispy", price: 49 },
+                        { id: "bk_double_cheeseburger", name: "Double Cheeseburger", price: 35 },
+                        { id: "bk_cheeseburger", name: "Cheeseburger", price: 25 },
+                        { id: "bk_hamburger", name: "Hamburger", price: 22 }
+                    ],
+                    "Accompagnements": [
+                        { id: "bk_frites_moyenne", name: "Frites Moyenne", price: 20 },
+                        { id: "bk_onion_rings", name: "Onion Rings", price: 18 },
+                        { id: "bk_mozzarella_cheese", name: "Mozzarella Cheese", price: 12 }
+                    ],
+                    "Desserts": [
+                        { id: "bk_donut_lemon", name: "Donut Lemon", price: 17 },
+                        { id: "bk_donut_pink_white", name: "Donut Pink & White", price: 17 },
+                        { id: "bk_donut_triple_choco", name: "Donut Triple Choco", price: 17 },
+                        { id: "bk_milkshake_caramel", name: "Milkshake Caramel", price: 22 }
+                    ],
+                    "Boissons": [
+                        { id: "bk_coca_cola", name: "Coca-Cola", price: 16 },
+                        { id: "bk_coca_zero", name: "Coca-Cola Zéro", price: 16 },
+                        { id: "bk_fanta", name: "Fanta", price: 16 },
+                        { id: "bk_sprite", name: "Sprite", price: 16 },
+                        { id: "bk_nestea", name: "Nestea", price: 16 },
+                        { id: "bk_eau", name: "Eau Minérale", price: 13 }
+                    ],
+                    "Sauces": [
+                        { id: "bk_sauce_cheesy", name: "Sauce Cheesy", price: 2 },
+                        { id: "bk_sauce_barbecue", name: "Sauce Barbecue", price: 2 },
+                        { id: "bk_sauce_chili_cheese", name: "Sauce Chili Cheese", price: 2 },
+                        { id: "bk_sauce_creamy_ranch", name: "Sauce Creamy Ranch", price: 3 },
+                        { id: "bk_sauce_spicy_andalouse", name: "Sauce Spicy Andalouse", price: 3 },
+                        { id: "bk_sauce_miel_moutarde", name: "Sauce Miel Moutarde", price: 3 },
+                        { id: "bk_sauce_gout_grille", name: "Sauce Goût Grillé", price: 3 },
+                        { id: "bk_ketchup", name: "Ketchup", price: 1 },
+                        { id: "bk_mayonnaise", name: "Mayonnaise", price: 1 }
+                    ]
+                },
+                "McDonald's": {
+                    "Menus & Offres": [
+                        { id: "mcd_bestof_bigtasty", name: "Best Of™ Big Tasty™", price: 83 },
+                        { id: "mcd_menu_duo_bigmac", name: "Menu Duo Big Mac™", price: 97 },
+                        { id: "mcd_bestof_bigmac", name: "Best Of™ Big Mac™", price: 68 },
+                        { id: "mcd_menu_gourmand_mccrispy", name: "Menu Gourmand McCrispy®", price: 97 },
+                        { id: "mcd_menu_duo_mixte", name: "Menu Duo Mixte", price: 97 },
+                        { id: "mcd_menu_bigmac_chicken", name: "Menu Big Mac™ + Chicken McNuggets™ (6 pcs)", price: 82 },
+                        { id: "mcd_menu_duo_filetofish", name: "Menu Duo Filet-O-Fish™", price: 82 },
+                        { id: "mcd_menu_grandmcwrap_boeuf_nuggets", name: "Menu Grand McWrap™ Boeuf + Chicken McNuggets™ (4 pcs)", price: 82 },
+                        { id: "mcd_bestof_mccrispy", name: "Best Of™ McCrispy®", price: 73 }
+                    ],
+                    "Burgers & Wraps": [
+                        { id: "mcd_big_tasty", name: "Big Tasty™", price: 71 },
+                        { id: "mcd_big_tasty_chicken", name: "Big Tasty™ Chicken", price: 70 },
+                        { id: "mcd_chicken_mythic", name: "Chicken Mythic™", price: 70 },
+                        { id: "mcd_mccrispy", name: "McCrispy®", price: 60 },
+                        { id: "mcd_grand_mcwrap_boeuf_tasty", name: "Grand McWrap™ Boeuf - Sauce Tasty", price: 59 },
+                        { id: "mcd_grand_mcwrap_poulet_miel", name: "Grand McWrap™ Poulet - Sauce Miel Moutarde", price: 58 },
+                        { id: "mcd_grand_mcwrap_poulet_algerienne", name: "Grand McWrap™ Poulet - Sauce Algérienne", price: 58 },
+                        { id: "mcd_big_mac", name: "Big Mac™", price: 55 },
+                        { id: "mcd_triple_cheese", name: "Triple Cheese", price: 55 },
+                        { id: "mcd_double_filet_o_fish", name: "Double Filet-O-Fish™", price: 55 },
+                        { id: "mcd_mcchicken", name: "McChicken™", price: 54 },
+                        { id: "mcd_royal_cheese", name: "Royal Cheese", price: 53 },
+                        { id: "mcd_double_cheeseburger", name: "Double Cheeseburger", price: 50 },
+                        { id: "mcd_chicken_nuggets_6", name: "Chicken McNuggets™ - 6 pcs", price: 49 },
+                        { id: "mcd_filet_o_fish", name: "Filet-O-Fish™", price: 49 },
+                        { id: "mcd_ptit_wrap_miel", name: "P'tit Wrap Miel Moutarde", price: 30 },
+                        { id: "mcd_tasty_junior", name: "Tasty Junior", price: 26 },
+                        { id: "mcd_chicken_cheese", name: "Chicken Cheese", price: 26 },
+                        { id: "mcd_chickenburger", name: "Chickenburger", price: 23 },
+                        { id: "mcd_cheeseburger", name: "Cheeseburger", price: 22 },
+                        { id: "mcd_hamburger", name: "Hamburger", price: 19 }
+                    ],
+                    "Happy Meal™": [
+                        { id: "mcd_hm_hamburger", name: "Happy Meal™ Hamburger", price: 36 },
+                        { id: "mcd_hm_cheeseburger", name: "Happy Meal™ Cheeseburger", price: 36 },
+                        { id: "mcd_hm_chickenburger", name: "Happy Meal™ Chickenburger", price: 36 },
+                        { id: "mcd_hm_nuggets_4", name: "Happy Meal™ Chicken McNuggets™ - 4 pcs", price: 36 },
+                        { id: "mcd_hm_toy", name: "Jouet Happy Meal™", price: 15 },
+                        { id: "mcd_hm_book", name: "Livre Happy Meal™", price: 15 },
+                        { id: "mcd_berlingo", name: "Berlingo", price: 7 },
+                        { id: "mcd_yawmy", name: "Yawmy", price: 7 }
+                    ],
+                    "P'tites Faims": [
+                        { id: "mcd_duo_mabrouk_wrap_chicken", name: "Duo Mabrouk : P'tit Wrap + Chickenburger", price: 50 },
+                        { id: "mcd_duo_mabrouk_wrap_cheese", name: "Duo Mabrouk : P'tit Wrap + Cheeseburger", price: 50 },
+                        { id: "mcd_duo_mabrouk_wrap_hamburger", name: "Duo Mabrouk : P'tit Wrap + Hamburger", price: 50 },
+                        { id: "mcd_menu_wrap_miel", name: "Menu P'tit Wrap Miel Moutarde", price: 39 },
+                        { id: "mcd_menu_nuggets_4", name: "Menu Chicken McNuggets™ - 4 pcs", price: 37 },
+                        { id: "mcd_menu_tasty_junior", name: "Menu Tasty Junior", price: 36 },
+                        { id: "mcd_menu_chicken_cheese", name: "Menu Chicken Cheese", price: 35 },
+                        { id: "mcd_menu_chickenburger", name: "Menu Chickenburger", price: 32 },
+                        { id: "mcd_menu_cheeseburger", name: "Menu Cheeseburger", price: 31 },
+                        { id: "mcd_menu_hamburger", name: "Menu Hamburger", price: 28 }
+                    ],
+                    "À Partager": [
+                        { id: "mcd_chicken_box_21", name: "Chicken Box – 21 pcs", price: 116 },
+                        { id: "mcd_bestof_nuggets_6", name: "Best Of™ Chicken McNuggets™ - 6 pcs", price: 62 },
+                        { id: "mcd_nuggets_9", name: "Chicken McNuggets™ - 9 pcs", price: 57 },
+                        { id: "mcd_nuggets_6", name: "Chicken McNuggets™ - 6 pcs", price: 49 },
+                        { id: "mcd_cheese_croquettes", name: "Croquettes au fromage relevées aux poivrons - 5 pcs", price: 37 },
+                        { id: "mcd_gouda_cheese", name: "Carrés Gouda Cheese - 5 pcs", price: 37 },
+                        { id: "mcd_chicken_tenders_2", name: "Chicken Tenders - 2 pcs", price: 36 },
+                        { id: "mcd_nuggets_4", name: "Chicken McNuggets™ - 4 pcs", price: 35 }
+                    ],
+                    "Glaces & Desserts": [
+                        { id: "mcd_mcflurry_mms", name: "McFlurry™ M&M's®", price: 30 },
+                        { id: "mcd_mcflurry_nature", name: "McFlurry™ Nature", price: 30 },
+                        { id: "mcd_mcflurry_kitkat", name: "McFlurry™ KitKat®", price: 30 },
+                        { id: "mcd_mcflurry_oreo_choc", name: "McFlurry™ Oréo® Chocolat", price: 30 },
+                        { id: "mcd_mcflurry_oreo_caramel", name: "McFlurry™ Oréo® Caramel", price: 30 },
+                        { id: "mcd_brownie_chocolat", name: "Brownie Chocolat", price: 23 },
+                        { id: "mcd_donut_fraise", name: "Donut Fraise", price: 18 },
+                        { id: "mcd_donut_caramel", name: "Donut Caramel", price: 18 }
+                    ],
+                    "Frites & McFlavor™": [
+                        { id: "mcd_mcflavor_fries_algerienne", name: "McFlavor™ Fries - Sauce Algérienne", price: 27 },
+                        { id: "mcd_mcflavor_fries_cheddar", name: "McFlavor™ Fries - Cheddar & Oignons Frits", price: 27 },
+                        { id: "mcd_mcshaker_fries_chili", name: "Moyenne McShaker™ Fries – Assaisonnement Chili", price: 25 },
+                        { id: "mcd_mcshaker_fries_bbq", name: "Moyenne McShaker™ Fries – Assaisonnement BBQ", price: 25 },
+                        { id: "mcd_crinkle_frites", name: "Moyenne Crinkle Frites", price: 20 },
+                        { id: "mcd_petite_frite", name: "Petite Frite", price: 16 },
+                        { id: "mcd_fries_chili", name: "Assaisonnement Chili", price: 7 },
+                        { id: "mcd_fries_bbq", name: "Assaisonnement BBQ", price: 7 }
+                    ],
+                    "Milkshakes & McFizz™": [
+                        { id: "mcd_milkshake_fraise", name: "MilkShake Fraise", price: 24 },
+                        { id: "mcd_milkshake_vanille", name: "MilkShake Vanille", price: 24 },
+                        { id: "mcd_mcfizz_pamplemousse", name: "McFizz™ Pamplemousse", price: 22 },
+                        { id: "mcd_mcfizz_pina_colada", name: "McFizz™ Piña Colada", price: 22 },
+                        { id: "mcd_mcfizz_mojito", name: "McFizz™ Mojito", price: 22 }
+                    ],
+                    "Boissons": [
+                        { id: "mcd_petit_hawaii", name: "Petit Hawaii™", price: 18 },
+                        { id: "mcd_petit_coca", name: "Petit Coca Cola®", price: 16 },
+                        { id: "mcd_petit_coca_zero", name: "Petit Coca Cola® Zéro", price: 16 },
+                        { id: "mcd_petit_fanta", name: "Petit Fanta®", price: 16 },
+                        { id: "mcd_petit_sprite", name: "Petit Sprite®", price: 16 },
+                        { id: "mcd_petit_jus_pomme", name: "Petit Jus de pomme", price: 16 },
+                        { id: "mcd_petit_jus_orange", name: "Petit Jus d'orange", price: 16 },
+                        { id: "mcd_eau_sidi_ali", name: "Eau Sidi Ali®", price: 15 },
+                        { id: "mcd_eau_oulmes", name: "Eau Oulmès", price: 13 }
+                    ],
+                    "Salades": [
+                        { id: "mcd_salade_caesar", name: "Salade Caesar", price: 42 },
+                        { id: "mcd_salade_pecheur", name: "Salade Pêcheur", price: 39 }
+                    ],
+                    "Sauces": [
+                        { id: "mcd_sauce_barbecue", name: "Sauce Barbecue", price: 3 },
+                        { id: "mcd_sauce_chinoise", name: "Sauce Chinoise", price: 3 },
+                        { id: "mcd_sauce_curry", name: "Sauce Curry", price: 3 },
+                        { id: "mcd_sauce_moutarde", name: "Sauce Moutarde", price: 3 },
+                        { id: "mcd_sauce_deluxe", name: "Sauce Deluxe", price: 3 },
+                        { id: "mcd_sauce_pomme_frite", name: "Sauce Pomme Frite", price: 2 },
+                        { id: "mcd_sauce_western", name: "Sauce Western", price: 2 },
+                        { id: "mcd_sauce_caesar", name: "Sauce Caesar", price: 5 },
+                        { id: "mcd_sauce_yaourt", name: "Sauce Yaourt", price: 5 }
+                    ]
+                },
+                "Buffalo": {
+                    "Petits Déjeuners": [
+                        { id: "bf_petit_dej_buffalo", name: "Petit Déj Buffalo", price: 95 },
+                        { id: "bf_petit_dej_fassi", name: "Petit Déj Fassi", price: 74 },
+                        { id: "bf_petit_dej_espagnole", name: "Petit Déj Espagnole", price: 73 },
+                        { id: "bf_petit_dej_croque", name: "Petit Dej Croque", price: 73 },
+                        { id: "bf_petit_dej_croissant_americain", name: "Petit Déj Croissant Américain", price: 67 },
+                        { id: "bf_petit_dej_pancake", name: "Petit Déj Pancake", price: 67 },
+                        { id: "bf_petit_dej_continental_special", name: "Petit Déj Continental Spécial", price: 58 },
+                        { id: "bf_petit_dej_continental", name: "Petit Déj Continental", price: 45 },
+                        { id: "bf_petit_dej_mini_beldi", name: "Petit Déj Mini Beldi", price: 35 }
+                    ],
+                    "Amesterdam's Petit déj": [
+                        { id: "bf_amesterdam_crevette", name: "Amesterdam Crevette", price: 95 },
+                        { id: "bf_amesterdam_khlie", name: "Amesterdam Khlie", price: 80 },
+                        { id: "bf_amesterdam_saucisse", name: "Amesterdam Saucisse", price: 75 },
+                        { id: "bf_amesterdam_thon", name: "Amesterdam Thon", price: 75 },
+                        { id: "bf_amesterdam_pepperoni", name: "Amesterdam Pepperoni", price: 74 }
+                    ],
+                    "Salades": [
+                        { id: "bf_salade_buffalo", name: "Salade Buffalo", price: 69 },
+                        { id: "bf_salade_special", name: "Salade Spécial", price: 59 },
+                        { id: "bf_salade_cesar", name: "Salade César", price: 43 },
+                        { id: "bf_salade_nicoise", name: "Salade Niçoise", price: 35 }
+                    ],
+                    "Tacos": [
+                        { id: "bf_tacos_fruits_mer", name: "Tacos Fruits De Mer", price: 59 },
+                        { id: "bf_tacos_viande_hachee", name: "Tacos Viande Hachée", price: 40 },
+                        { id: "bf_tacos_poulet_maison", name: "Tacos Poulet Maison", price: 35 },
+                        { id: "bf_tacos_croquant", name: "Tacos Croquant", price: 30 }
+                    ],
+                    "Pizzas": [
+                        { id: "bf_pizza_buffalo", name: "Pizza Buffalo", price: 75 },
+                        { id: "bf_pizza_fruits_mer", name: "Pizza Fruits Mer", price: 75 },
+                        { id: "bf_pizza_pepperoni", name: "Pizza Pepperoni", price: 68 },
+                        { id: "bf_pizza_bolognaise", name: "Pizza Bolognaise", price: 65 }
+                    ],
+                    "Burgers": [
+                        { id: "bf_double_burger", name: "Double Burger", price: 55 },
+                        { id: "bf_double_chicken_burger", name: "Double Chicken Burger", price: 45 },
+                        { id: "bf_egg_burger", name: "Egg Burger", price: 42 },
+                    ],
+                    "Pâtes & Accompagnements": [
+                        { id: "bf_poutine", name: "Poutine", price: 25 },
+                        { id: "bf_cheezy_fries", name: "Cheezy Fries", price: 25 },
+                        { id: "bf_onion_rings", name: "Onion Rings", price: 25 }
+                    ],
+                    "Crêpes & Gaufres": [
+                        { id: "bf_crepe_new_york_cookie", name: "Crepe Nutella", price: 28 },
+                        { id: "bf_crepes_signature", name: "Crepes Fruit", price: 35 },
+                        { id: "bf_gaufres_classic", name: "Gaufres Chocolat", price: 34 },
+                        { id: "bf_crepes_classic", name: "Chocolat", price: 38 }
+                    ],
+                    "Desserts": [
+                        { id: "bf_brownie", name: "Brownie", price: 30 }
+                    ],
+                    "Boissons": [
+                        { id: "bf_pepsi", name: "Pepsi", price: 12 },
+                        { id: "bf_7up", name: "7UP", price: 12 },
+                        { id: "bf_mirinda", name: "Mirinda", price: 12 },
+                        { id: "bf_water_50cl", name: "Eau 50cl", price: 10 },
+                        { id: "bf_water_33cl", name: "Eau 33cl", price: 5 }
+                    ]
+                },
+            },
+            "Pâtisserie & Café": {
+                "Pastry El Faleh" : {
+                    "Viennoiseries": [
+                        { id: "pat_croissant_normal", name: "Croissant normal", price: 10 },
+                        { id: "pat_pain_chocolat", name: "Pain au chocolat", price: 10 },
+                        { id: "pat_pain_suisse", name: "Pain suisse", price: 10 },
+                        { id: "pat_chausson_pomme", name: "Chausson pomme", price: 12 },
+                        { id: "pat_croissant_amande", name: "Croissant amande", price: 15 },
+                        { id: "pat_croissant_pistache", name: "Croissant pistache", price: 18 },
+                        { id: "pat_croissant_chocolat", name: "Croissant chocolat", price: 20 },
+                        { id: "pat_croissant_citron", name: "Croissant citron", price: 20 },
+                        { id: "pat_croissant_caramel_noisette", name: "Croissant caramel noisette", price: 25 },
+                        { id: "pat_croissant_dubai", name: "Croissant Dubai", price: 30 },
+                    ],
+                    "Viennoiseries Salées": [
+                        { id: "pat_chausson_thon", name: "Chausson thon", price: 10 },
+                        { id: "pat_chausson_fromage", name: "Chausson fromage", price: 10 },
+                        { id: "pat_croissant_fromage_béchamel", name: "Croissant fromage béchamel", price: 25 },
+                        { id: "pat_croissant_dinde_fumée_fromage", name: "Croissant dinde fumée fromage", price: 25 },
+                        { id: "pat_croissant_jambon_mozza", name: "Croissant jambon mozzarella dinde fumée - sauce pesto roquette - boule de mozzarella", price: 30 }
+                    ],
+                    "Petit-déjeuner": [
+                        { id: "pat_eiffel_perdu", name: "Eiffel perdu", price: 49 },
+                        { id: "pat_viennois_paris", name: "Viennois Paris", price: 45 },
+                        { id: "pat_breakfast", name: "Kids Breakfast (crêpe ou pancake, salade de fruits, jus du jour, eau minérale)", price: 45 }
+                    ],
+                    "Pâtisseries Signature": [
+                        { id: "pat_new_york_roll", name: "New York Roll (Oreo, Chocolat, Citron, Lotus, Fruit Rouge)", price: 20 },
+                        { id: "pat_pastilla_lait", name: "Pastilla au lait (crème de lait, crème frangipane, amandes, pistache)", price: 60 },
+                        { id: "pat_fondant_chocolat", name: "Fondant au chocolat sauce caramel (noisette, glace vanille)", price: 50 },
+                        { id: "pat_tiramisu", name: "Tiramisu", price: 55 },  
+                    ],
+                    "Boissons Chaudes": [
+                        { id: "pat_cafe_noir", name: "Café noir / Américain", price: 16 },
+                        { id: "pat_double_expresso", name: "Double expresso", price: 20 },
+                        { id: "pat_cafe_lait", name: "Café au lait / Nescafé au lait", price: 18 },
+                        { id: "pat_the_vert", name: "Thé vert / Thé noir", price: 16 },
+                        { id: "pat_tisane_camomille", name: "Tisane camomille / Verveine", price: 16 },
+                        { id: "pat_chocolat_chaud", name: "Chocolat chaud", price: 30 },
+                        { id: "pat_mocha_latte", name: "Mocha latte", price: 0 },
+                        { id: "pat_cappuccino", name: "Cappuccino", price: 20 },
+                        { id: "pat_italien_classic", name: "Italien Classic", price: 20 },
+                        { id: "pat_italien_caramel", name: "Italien Caramel", price: 25 },
+                        { id: "pat_italien_noisette", name: "Italien Noisette", price: 25 },
+                        { id: "pat_italien_vanilla", name: "Italien Vanilla", price: 25 },
+                        { id: "pat_italien_chocola", name: "Italien Chocola", price: 25 },
+                        { id: "pat_macchiato_classic", name: "Macchiato Classic", price: 25 },
+                        { id: "pat_macchiato_caramel", name: "Macchiato Caramel", price: 25 },
+                        { id: "pat_macchiato_noisette", name: "Macchiato Noisette", price: 25 },
+                        { id: "pat_macchiato_chocola", name: "Macchiato Chocola", price: 25 },
+                        { id: "pat_macchiato_vanille", name: "Macchiato Vanille", price: 25 },
+                        { id: "pat_viennois_classic", name: "Viennois Classic", price: 25 },
+                        { id: "pat_viennois_caramel", name: "Viennois Caramel", price: 25 },
+                        { id: "pat_viennois_noisette", name: "Viennois Noisette", price: 25 },
+                        { id: "pat_viennois_vanille", name: "Viennois Vanille", price: 25 },
+                        { id: "pat_viennois_chocola", name: "Viennois Chocola", price: 25 },
+                        { id: "pat_matcha_latte", name: "Matcha latte / Matcha lait coco", price: 50 }
+                    ],
+                    "Boissons Froides et Smoothies": [
+                        { id: "pat_smoothie_mangue", name: "Smoothie (Mangue)", price: 30 },
+                        { id: "pat_smoothie_ananas", name: "Smoothie (Ananas)", price: 30 },
+                        { id: "pat_smoothie_banane", name: "Smoothie (Banane)", price: 30 },
+                        { id: "pat_smoothie_fraise", name: "Smoothie (Fraise)", price: 30 },
+                        { id: "pat_smoothie_framboise", name: "Smoothie (Framboise)", price: 30 },
+                        { id: "pat_smoothie_fruits_rouges", name: "Smoothie (Fruits Rouges)", price: 30 },
+                        { id: "pat_milkshake_banane", name: "Milk-shake (Banane)", price: 35 },
+                        { id: "pat_milkshake_dubai", name: "Milk-shake (Dubaï)", price: 35 },
+                        { id: "pat_milkshake_chocolat", name: "Milk-shake (Chocolat)", price: 35 },
+                        { id: "pat_milkshake_oreo", name: "Milk-shake (Oreo)", price: 35 },
+                        { id: "pat_milkshake_fruits_rouges", name: "Milk-shake (Fruits Rouge)", price: 35 },
+                        { id: "pat_orange_shake", name: "Orange-shake", price: 30 },
+                        { id: "pat_jus_orange", name: "Jus Orange", price: 25 },
+                        { id: "pat_jus_citron_gingembre", name: "Jus Citron et Gingembre", price: 25 },
+                        { id: "pat_jus_citron_menthe", name: "Jus Citron et Menthe", price: 25 },
+                        ]
+                },
+                "Ajanef": {
+                    "Crêpes Sucrées": [
+                        { id: "aj_crepe_nature", name: "Nature / Sucre", price: 25 },
+                        { id: "aj_crepe_confiture", name: "Confiture ou Miel", price: 30 },
+                        { id: "aj_crepe_chocolat", name: "Chocolat Noir, Blanc ou au Lait", price: 35 },
+                        { id: "aj_crepe_nutella", name: "Nutella ou Amlou", price: 40 },
+                        { id: "aj_crepe_nutella_banane", name: "Nutella Banane", price: 45 },
+                        { id: "aj_crepe_brazilia", name: "Brazilia (Nutella, Banane, Amandes, Chantilly)", price: 50 },
+                        { id: "aj_crepe_kids", name: "Kids (Nutella, Smarties & Marshmallow)", price: 45 },
+                        { id: "aj_crepe_tropical", name: "Tropical (Nutella, Fruits de Saison, Chantilly)", price: 59 }
+                    ],
+                    "Crêpes Salées (Spécial Ajanef)": [
+                        { id: "aj_crepe_caramel_crumble", name: "Caramel Crumble", price: 40 },
+                        { id: "aj_crepe_pistache", name: "Pistache", price: 65 },
+                        { id: "aj_crepe_fromage", name: "Fromage", price: 35 },
+                        { id: "aj_crepe_amarena", name: "Amarena", price: 60 },
+                        { id: "aj_crepe_dinde_fumee", name: "Dinde Fumée", price: 40 },
+                        { id: "aj_crepe_duo_pistache_amarena", name: "Duo Pistache Amarena", price: 60 },
+                        { id: "aj_crepe_thon", name: "Thon (avec Sauce Tomate)", price: 45 },
+                        { id: "aj_crepe_poulet_champignons", name: "Poulet Champignons", price: 50 },
+                        { id: "aj_crepe_kunafa_pistache", name: "Kunafa Pistache (Kunafa, Pistache, Creme Cheese)", price: 70 },
+                        { id: "aj_crepe_viande_hachee", name: "Viande Hachée (avec Sauce Tomate)", price: 55 },
+                        { id: "aj_crepe_black_white", name: "Black & White", price: 50 },
+                        { id: "aj_crepe_poulet_shawarma", name: "Poulet Shawarma", price: 50 },
+                        { id: "aj_crepe_lotus", name: "Lotus (Biscuit, Lotus, Crumble, Chocolat Blanc)", price: 60 },
+                        { id: "aj_crepe_ajanef_1", name: "Ajanef (Viande Hachée, Poulet, Dinde Fumée)", price: 60 },
+                        { id: "aj_crepe_lotus_nutella", name: "Lotus Nutella (Lotus Nutella, Crumble, Chocolat Blanc)", price: 65 },
+                        { id: "aj_crepe_ferrero", name: "Ferrero", price: 55 },
+                        { id: "aj_crepe_rolle", name: "Rolle (Triple Chocolat, Banane, Creme Cheese, Caramel, Crumble)", price: 65 },
+                        { id: "aj_crepe_gourmand", name: "Gourmand (Biscuit Vark, KitKat, Kander, Oreo, Smarties, Marshmallow, Nutella, Crumble)", price: 60 },
+                        { id: "aj_crepe_ajanef_2", name: "Ajanef (Nutella, Caramel, Nok, Kiwi, Crumble)", price: 65 }
+                    ],
+                    "Gaufres Sucrées": [
+                        { id: "aj_gaufre_nature", name: "Nature / Sucre", price: 25 },
+                        { id: "aj_gaufre_confiture", name: "Confiture ou Miel", price: 30 },
+                        { id: "aj_gaufre_chocolat", name: "Chocolat Noir, Blanc ou au Lait", price: 35 },
+                        { id: "aj_gaufre_nutella", name: "Nutella ou Amlou", price: 40 },
+                        { id: "aj_gaufre_nutella_banane", name: "Nutella Banane", price: 45 },
+                        { id: "aj_gaufre_brazilia", name: "Brazilia (Nutella, Banane, Amandes, Chantilly)", price: 50 },
+                        { id: "aj_gaufre_kids", name: "Kids (Nutella, Smarties & Marshmallow)", price: 45 },
+                        { id: "aj_gaufre_tropical", name: "Tropical (Nutella, Fruits de Saison, Chantilly)", price: 59 }
+                    ],
+                    "Pain Perdu": [
+                        { id: "aj_pain_perdu_nature", name: "Nature / Sucre", price: 30 },
+                        { id: "aj_pain_perdu_miel", name: "Miel / Confiture", price: 35 },
+                        { id: "aj_pain_perdu_nutella", name: "Nutella / Amlou", price: 45 },
+                        { id: "aj_pain_perdu_miel_amande", name: "Miel & Amande", price: 45 },
+                        { id: "aj_pain_perdu_pistache", name: "Pistache", price: 60 },
+                        { id: "aj_pain_perdu_caramel_crumble", name: "Caramel Crumble", price: 40 },
+                        { id: "aj_pain_perdu_brazilia", name: "Brazilia (Nutella, Banane, Amandes, Chantilly)", price: 50 }
+                    ],
+                    "Churros": [
+                        { id: "aj_churros_nature", name: "Nature ou au Sucre", price: 25 },
+                        { id: "aj_churros_miel", name: "Miel / Confiture", price: 30 },
+                        { id: "aj_churros_caramel", name: "Caramel", price: 30 },
+                        { id: "aj_churros_nutella", name: "Nutella / Amlou", price: 35 },
+                        { id: "aj_churros_pistache", name: "Pistache", price: 45 },
+                    ],
+                    "Cafés": [
+                        { id: "aj_cafe_italien", name: "Italien (avec Mousse de Lait)", price: 20 },
+                        { id: "aj_cafe_italien_aromatise", name: "Italien Aromatisé (Caramel, Noisette, Vanille)", price: 22 },
+                        { id: "aj_cafe_viennois", name: "Viennois (Crème Chantilly)", price: 22 },
+                        { id: "aj_cafe_viennois_aromatise", name: "Viennois Aromatisé (Caramel, Noisette, Vanille)", price: 24 },
+                        { id: "aj_cafe_espresso", name: "Café Espresso", price: 18 },
+                        { id: "aj_cafe_aromatise", name: "Café Aromatisé", price: 20 },
+                        { id: "aj_cafe_double_espresso", name: "Double Espresso", price: 24 },
+                        { id: "aj_cafe_lait", name: "Café au Lait", price: 20 },
+                        { id: "aj_cafe_separe", name: "Café Séparé", price: 25 },
+                        { id: "aj_chocolat_chaud", name: "Chocolat Chaud", price: 18 },
+                        { id: "aj_chocolat_froid", name: "Chocolat Froid", price: 20 },
+                        { id: "aj_chocolat_viennois", name: "Chocolat Viennois", price: 25 },
+                        { id: "aj_nespresso", name: "Nespresso", price: 20 },
+                        { id: "aj_nespresso_lait", name: "Nespresso au Lait", price: 22 },
+                        { id: "aj_nescafe", name: "Nescafé", price: 18 },
+                        { id: "aj_lait_chaud", name: "Lait Chaud", price: 18 },
+                        { id: "aj_latte_macchiato", name: "Latte Macchiato", price: 22 },
+                        { id: "aj_latte_macchiato_aromatise", name: "Latte Macchiato Aromatisé (Caramel, Noisette, Vanille)", price: 24 },
+                        { id: "aj_iced_coffee", name: "Iced Coffee", price: 24 },
+                        { id: "aj_iced_coffee_latte", name: "Iced Coffee Latte", price: 28 }
+                    ],
+                    "Thés & Infusions": [
+                        { id: "aj_the_vert", name: "Thé Vert", price: 18 },
+                        { id: "aj_the_vert_special", name: "Thé Vert Spécial", price: 20 },
+                        { id: "aj_the_noir", name: "Thé Noir", price: 18 },
+                        { id: "aj_the_americain", name: "Thé Américain", price: 18 },
+                        { id: "aj_the_anglais", name: "Thé Anglais", price: 18 },
+                        { id: "aj_infusion", name: "Infusion", price: 18 },
+                        { id: "aj_infusion_lait", name: "Infusion au Lait", price: 18 },
+                        { id: "aj_spicy_chai", name: "Spicy Chai", price: 28 },
+                        { id: "aj_vanilla_chai", name: "Vanilla Chai", price: 28 }
+                    ],
+                    "Créponnes": [
+                        { id: "aj_creponne_hawaii", name: "Hawaii (Boule de Glace Mangue, Crème Chantilly)", price: 40 },
+                        { id: "aj_creponne_orange", name: "Orange (Jus d'Orange, Boule de Glace Vanille, Crème Chantilly)", price: 45 },
+                        { id: "aj_creponne_citron", name: "Citron (Jus de Citron, Boule de Glace Citron, Crème Chantilly)", price: 45 }
+                    ],
+                    "Frappuccino": [
+                        { id: "aj_frappuccino_vanille", name: "Glace Vanille, Café, Crème Chantilly", price: 40 },
+                        { id: "aj_frappuccino_noisette", name: "Glace Noisette, Café, Crème Chantilly", price: 40 },
+                        { id: "aj_frappuccino_chocolat", name: "Glace Chocolat, Café, Crème Chantilly", price: 40 },
+                        { id: "aj_frappuccino_caramel", name: "Glace Caramel, Café, Crème Chantilly", price: 40 }
+                    ],
+                    "Chiquita": [
+                        { id: "aj_chiquita_banana", name: "Chiquita Banana (2 Boules Banane, Banane Fraîche, Topping Chocolat, Crème Chantilly)", price: 45 },
+                        { id: "aj_chiquita_after_eight", name: "Chiquita After Eight (2 Boules Citron, Sirop Menthe Douce, Crème Chantilly)", price: 42 },
+                        { id: "aj_chiquita_ferrero", name: "Chiquita Ferrero (2 Boules Ferrero, Topping Chocolat, Crème Chantilly)", price: 42 },
+                        { id: "aj_chiquita_caramelo_lemon", name: "Chiquita Caramelo Lemon (1 Boule Caramel, 1 Boule Citron, Topping Caramel, Crème Chantilly)", price: 42 },
+                        { id: "aj_chiquita_frutas", name: "Chiquita Frutas (1 Boule Fraise, 1 Boule Mangue, Topping Fraise, Fruits de Saison, Crème Chantilly)", price: 50 },
+                        { id: "aj_chiquita_amarena", name: "Chiquita Amarena (1 Boule Yaourt Nature, 1 Boule Yaourt Cerise, Topping Fraise, Crème Chantilly)", price: 42 }
+                    ],
+                    "Shakes": [
+                        { id: "aj_milkshake", name: "Milk-Shake", price: 40 },
+                        { id: "aj_milkshake_chantilly", name: "Milk-Shake Chantilly", price: 45 },
+                        { id: "aj_orange_shake", name: "Orange-Shake", price: 50 }
+                    ],
+                    "Shawarma": [
+                        { id: "aj_shawarma_classic", name: "Classic (Pain Libanais, Shawarma Poulet Maison, Laitue, Tomate, Oignon, Cornichons, Sauce Maison)", price: 45 },
+                        { id: "aj_shawarma_cheesy", name: "Cheesy (Pain Libanais, Shawarma Poulet Maison, Laitue, Tomate, Oignon, Cornichons, Sauces Fromagères, Sauce Maison)", price: 48 },
+                        { id: "aj_shawarma_plat", name: "Shawarma Plat", price: 55 },
+                        { id: "aj_kapsalon_shawarma", name: "Kapsalon Shawarma", price: 59 },
+                        { id: "aj_kapsalon_crunchy", name: "Kapsalon Crunchy", price: 59 }
+                    ],
+                    "Sandwiches": [
+                        { id: "aj_sandwich_thon", name: "Au Thon (Pain Maison, Thon, Laitue, Tomate, Oignon, Sauce Fromage)", price: 40 },
+                        { id: "aj_sandwich_classique_poulet", name: "Classique Poulet (Pain Maison, Poulet, Laitue, Tomate, Oignon, Sauce Fromage)", price: 45 },
+                        { id: "aj_sandwich_oriental", name: "L'Oriental (Pain Maison, Merguez, Laitue, Tomate, Oignon, Sauce Fromage)", price: 48 },
+                        { id: "aj_sandwich_steaks_house", name: "Steaks House (Pain Maison, Viande Hachée, Laitue, Tomate, Oignon, Sauce Fromage)", price: 48 },
+                        { id: "aj_sandwich_pecheur", name: "Pêcheur (Pain Maison, Calamar, Crevettes, Laitue, Tomate, Sauce Tartare)", price: 59 },
+                        { id: "aj_sandwich_mixte", name: "Mixte (Pain Maison, Poulet, Viande Hachée, Laitue, Tomate, Oignon, Sauce Fromage)", price: 50 },
+                        { id: "aj_sandwich_poulet_croustillant", name: "Poulet Croustillant (Pain Maison, Poulet Pané, Laitue, Tomate, Oignon, Sauce Fromage)", price: 45 },
+                        { id: "aj_sandwich_tortilla", name: "Tortilla (Pain Maison, Tortilla, Laitue, Tomate, Oignon, Sauce Fromage)", price: 40 },
+                        { id: "aj_tortilla_speciale_plat", name: "Tortilla Spéciale au Plat (Œuf, Oignon, Viande Hachée, Poulet, Dinde Fumée, Fromage Edam)", price: 55 }
+                    ],
+                    "Wraps": [
+                        { id: "aj_wrap_poulet_cesar", name: "Poulet César (Poulet, Laitue, Tomate, Sauce César, Fromage)", price: 50 },
+                        { id: "aj_wrap_gambas", name: "Gambas (Gambas, Laitue, Tomate, Sauce, Fromage)", price: 60 },
+                        { id: "aj_wrap_duo_avocat_saumon", name: "Duo Avocat Saumon (Avocat, Saumon Fumé, Laitue, Tomate, Sauce Fromagère)", price: 65 },
+                        { id: "aj_wrap_thon", name: "Au Thon (Thon, Tomate, Oignon, Laitue, Sauce Blanche, Fromage)", price: 40 },
+                        { id: "aj_wrap_poulet_avocat", name: "Poulet Avocat (Poulet, Avocat, Laitue, Tomate, Sauce, Fromage)", price: 55 }
+                    ],
+                    "Tacos": [
+                        { id: "aj_tacos_poulet", name: "Poulet (Frites, Poulet, Sauce Fromagère)", price: 45 },
+                        { id: "aj_tacos_steak_house", name: "Steak House (Viande Hachée, Frites, Sauce Fromagère)", price: 49 },
+                        { id: "aj_tacos_bang_bang", name: "Bang Bang (Nuggets, Frites, Sauce Fromagère)", price: 45 },
+                        { id: "aj_tacos_delice", name: "Délice (Cordon Bleu, Frites, Sauce Fromagère)", price: 48 },
+                        { id: "aj_tacos_mexicain", name: "Mexicain (Poulet, Poivrons Grillés, Sauce Fromagère)", price: 45 },
+                        { id: "aj_tacos_legendaire", name: "Légendaire (Cordon Bleu, Viande Hachée, Frites, Sauce Fromagère)", price: 49 },
+                        { id: "aj_tacos_mixte", name: "Mixte (Viande Hachée, Poulet, Sauce Fromagère)", price: 48 },
+                        { id: "aj_tacos_fish", name: "Fish (Poisson Pané, Frites, Sauce Fromagère)", price: 55 }
+                    ],
+                    "Toasts": [
+                        { id: "aj_toast_edam", name: "Toast Fromage Edam", price: 20 },
+                        { id: "aj_toast_edam_dinde", name: "Toast Fromage Edam Dinde Fumée", price: 25 },
+                        { id: "aj_toast_ajanef", name: "Toast Ajanef (Fromage, Dinde Fumée, Œuf)", price: 30 },
+                        { id: "aj_guacamole_toast", name: "Guacamole Toast", price: 39 },
+                        { id: "aj_avocado_toast", name: "Avocado Toast", price: 39 },
+                        { id: "aj_avocado_egg_toast", name: "Avocado Egg Toast", price: 49 },
+                        { id: "aj_smoked_turkey_toast", name: "Smoked Turkey", price: 55 },
+                        { id: "aj_smoked_salmon_toast", name: "Smoked Salmon Toast", price: 65 }
+                    ],
+                    "Casseroles": [
+                        { id: "aj_casserole_classique", name: "Casserole Classique (2 Œufs au Plat, Tomate Cerise, Oignon, Poivrons, Persil)", price: 35 },
+                        { id: "aj_casserole_supreme", name: "Casserole Suprême (2 Œufs au Plat, Assortiment de Charcuterie, Tomate Cerise)", price: 45 },
+                        { id: "aj_casserole_gambas_spicy", name: "Casserole Gambas Spicy (2 Œufs au Plat, Gambas Sauce Tomate Piquante, Tomate Cerise)", price: 65 },
+                        { id: "aj_casserole_nordique", name: "Casserole Nordique (2 Œufs au Plat, Avocat, Saumon Fumé, Fromage Blanc, Tomate Cerise)", price: 65 }
+                    ],
+                    "Jus": [
+                        { id: "aj_jus_orange", name: "Jus d'Orange", price: 25 },
+                        { id: "aj_jus_citron", name: "Jus de Citron (Spécialité Maison)", price: 22 },
+                        { id: "aj_jus_pamplemousse", name: "Jus de Pamplemousse", price: 32 },
+                        { id: "aj_jus_amande", name: "Jus d'Amande", price: 38 },
+                        { id: "aj_jus_fraise", name: "Jus de Fraise", price: 39 },
+                        { id: "aj_jus_pomme", name: "Jus de Pomme", price: 39 },
+                        { id: "aj_jus_banane", name: "Jus de Banane", price: 39 },
+                        { id: "aj_jus_avocat", name: "Jus d'Avocat", price: 39 },
+                        { id: "aj_jus_papaye", name: "Jus de Papaye", price: 39 },
+                        { id: "aj_jus_kiwi", name: "Jus de Kiwi", price: 39 },
+                        { id: "aj_jus_mangue", name: "Jus de Mangue", price: 39 },
+                        { id: "aj_jus_dragon", name: "Jus de Dragon", price: 42 },
+                        { id: "aj_panache_fruits", name: "Panache aux Fruits", price: 39 },
+                        { id: "aj_mix_orange", name: "Mix Orange", price: 39 },
+                        { id: "aj_mix_pomme", name: "Mix Pomme", price: 45 },
+                        { id: "aj_mix_ananas", name: "Mix Ananas", price: 55 }
+                    ],
+                    "Smoothies": [
+                        { id: "aj_smoothie_strawberry", name: "Strawberry (Fraise, Lait, Yaourt)", price: 39 },
+                        { id: "aj_smoothie_sunrise", name: "Sunrise (Pêche, Framboise, Lait, Yaourt, Banane)", price: 39 },
+                        { id: "aj_smoothie_kiwi_power", name: "Kiwi Power (Kiwi, Fraise, Orange, Miel)", price: 39 },
+                        { id: "aj_smoothie_mango_paradis", name: "Mango Paradis (Mangue, Banane, Orange, Miel)", price: 49 },
+                        { id: "aj_smoothie_pineapple_colada", name: "Pineapple Colada (Ananas, Lait de Coco)", price: 55 },
+                        { id: "aj_smoothie_mighty_avocado", name: "Mighty Avocado (Ananas, Avocat, Lait de Coco, Jus de Pomme)", price: 55 }
+                    ],
+                    "Boissons Fraîches": [
+                        { id: "aj_soda", name: "Soda", price: 20 },
+                        { id: "aj_red_bull", name: "Red Bull", price: 39 },
+                        { id: "aj_sidi_ali", name: "Sidi Ali (50ml)", price: 12 },
+                        { id: "aj_oulmes", name: "Oulmes", price: 20 }
+                    ],
+                    "Low Carbs": [
+                        { id: "aj_minty_lemon", name: "Minty Lemon", price: 30 },
+                        { id: "aj_carotte_orange", name: "Carotte & Orange", price: 35 },
+                        { id: "aj_detox", name: "Detox (Carotte, Pomme, Citron, Gingembre, Orange)", price: 40 },
+                        { id: "aj_fresh_heaven", name: "Fresh Heaven (Citron, Ananas, Menthe, Gingembre)", price: 45 },
+                        { id: "aj_green", name: "Green (Concombre, Citron, Poivre, Gingembre, Persil)", price: 45 }
+                    ],
+                    "Petits Déjeuners": [
+                        { id: "aj_pdj_francais", name: "Français (Viennoiseries, Toast, Confiture, Beurre, Nutella, Boisson Chaude, Jus, Eau)", price: 55 },
+                        { id: "aj_pdj_traditionnel", name: "Traditionnel (Crêpes Marocaines, Fromage, Beurre, Miel, Amlou, Boisson Chaude, Jus, Eau)", price: 55 },
+                        { id: "aj_pdj_espagnol", name: "Espagnol (Pain Grillé, Purée Tomate, Huile, Tapenade, Fromage Manchego, Thon, Boisson, Jus, Eau)", price: 59 },
+                        { id: "aj_pdj_americain", name: "Américain (Œufs, Saucisse Bœuf, Pommes de Terre, Tomate Cerise, Haricots, Champignons, Charcuterie, Yaourt, Boisson, Jus, Eau)", price: 65 },
+                        { id: "aj_pdj_healthy", name: "Healthy (Omelette Blancs d'Œufs, Muesli, Avocat, Fruits Frais, Fruits Secs, Toast Avocat, Chia, Boisson, Jus, Eau)", price: 65 },
+                        { id: "aj_pdj_junior1", name: "Junior 1 (Corn Flakes ou Chocolat Chaud, Petit Pain au Chocolat, Eau)", price: 35 },
+                        { id: "aj_pdj_junior2", name: "Junior 2 (Mini Crêpe au Nutella & Marshmallow, Mini Jus de Fraise au Lait)", price: 45 },
+                        { id: "aj_pdj_equilibre", name: "Équilibré (Fruits de saison, Muesli avec yaourt, Citronade au gingembre)", price: 75 },
+                        { id: "aj_pdj_fassi", name: "Fassi (Tajine d'Œufs au Khâle, Pain Maison, Olives Maison, Boisson Chaude, Jus, Eau)", price: 65 },
+                        { id: "aj_pdj_amazigh", name: "Amazigh (Bol d'Orge, Harcha d'Orge, Pain Mâkla Complet, Fromage Blanc, Figue séchée, Miel, Amlou, Beurre, Olives, Boisson, Jus, Eau)", price: 55 },
+                        { id: "aj_pdj_chamali", name: "Chamali (2 Œufs au Plat, Fromage Edam, La Vache qui Rit, Fromage Blanc, Charcuterie, Olives, Boisson, Jus, Eau)", price: 60 },
+                        { id: "aj_pdj_gourmand", name: "Gourmand (Croissant Garni, Pain Perdu, Pain Maison, Charcuterie, Fromage, Yaourt, Miel, Confiture, La Vache qui Rit)", price: 73 },
+                        { id: "aj_pdj_ajanef", name: "Ajanef (Toast au Fromage, 3 Assortiments de Salés, 3 Mini Viennoiseries, Yaourt, Chia, Boisson, Jus, Eau)", price: 75 }
+                    ],
+                    "Pizzas": [
+                        { id: "aj_pizza_margarita", name: "Margarita (Sauce Tomate, Mozzarella, Origan)", price: 50 },
+                        { id: "aj_pizza_fruits_mer", name: "Fruits de Mer (Sauce Tomate, Mozzarella, Calamar, Crevette, Poulpe, Champignons, Origan)", price: 75 },
+                        { id: "aj_pizza_gambas", name: "Gambas (Sauce Tomate, Mozzarella, Gambas, Tomate Cerise, Origan)", price: 85 },
+                        { id: "aj_pizza_vegetarienne", name: "Végétarienne (Sauce Tomate, Mozzarella, Légumes Variés, Olives Noires, Origan)", price: 60 },
+                        { id: "aj_pizza_viande_hachee", name: "Viande Hachée (Sauce Tomate, Viande Hachée, Mozzarella, Poivrons, Origan)", price: 65 },
+                        { id: "aj_pizza_4_fromages", name: "Quatre Fromages (Sauce Blanche, Mozzarella, Edam, Gouda, Fromage Bleu)", price: 65 },
+                        { id: "aj_pizza_4_saisons", name: "Quatre Saisons (Sauce Tomate, Mozzarella, Viande Hachée, Poulet, Fruits de Mer, Légumes, Olives Noires, Origan)", price: 75 },
+                        { id: "aj_pizza_diavola", name: "Diavola (Sauce Tomate, Mozzarella, Peperon, Origan)", price: 70 },
+                        { id: "aj_pizza_poulet_champignons", name: "Poulet Champignons (Sauce Tomate, Mozzarella, Poulet, Champignons, Origan)", price: 65 },
+                        { id: "aj_pizza_hawaien", name: "Hawaïen (Sauce Blanche, Mozzarella, Poulet, Ananas)", price: 65 },
+                        { id: "aj_pizza_tonno", name: "Tonno (Sauce Tomate, Mozzarella, Thon, Olives Noires, Origan)", price: 60 },
+                        { id: "aj_pizza_oriental", name: "Oriental (Sauce Tomate, Mozzarella, Poulet Shawarma, Sauce Pita)", price: 65 },
+                        { id: "aj_pizza_2_saumons", name: "2 Saumons (Sauce Tomate, Saumon Frais, Saumon Fumé, Mozzarella, Origan)", price: 85 },
+                        { id: "aj_pizza_prosciutto", name: "Pizza Prosciutto (Sauce Tomate, Dinde Fumée, Mozzarella, Champignons Frais, Origan)", price: 50 },
+                        { id: "aj_pizza_ajanef_royal", name: "Pizza Ajanef Royal (Sauce Tomate, Mozzarella, Fruits de Mer, Poulet, Thon, Poivrons, Champignons, Dinde Fumée, Origan)", price: 50 },
+                        { id: "aj_pizza_moitie_moitie", name: "Pizza Moitié Moitié (Choisissez deux saveurs)", price: 85 },
+                        { id: "aj_pizza_volcanique", name: "Pizza Volcanique (Sauce Tomate, Mozzarella, Saucisse de Bœuf, Œuf, Origan)", price: 70 }
+                    ]
+                },
+                "Frutello": {
+                    "Fast Food": [
+                        { id: "fr_double_burger", name: "Double Burger (Viande hachée, oignons, cheddar, chicken)", price: 110 },
+                        { id: "fr_wrap_poulet_crunchy", name: "Wrap poulet crunchy (poulet crunchy)", price: 55 },
+                        { id: "fr_tacos_poulet", name: "Tacos poulet", price: 50 },
+                        { id: "fr_sandwich_viande_hachee", name: "Sandwich Viande Hachée (Viande hachée, oignons, œuf, tomate)", price: 50 },
+                        { id: "fr_shawarma_poulet", name: "Shawarma poulet", price: 45 },
+                        { id: "fr_sandwich_chicken_nuggets", name: "Sandwich Chicken Nuggets (Nuggets poulet, salade, fromage cheddar, oignons crispy, frite)", price: 45 }
+                    ],
+                    "Tapas": [
+                        { id: "fr_variete_tapas", name: "Variété de tapas (Aubergine, hummus, patatas bravas, croquettes aux crevettes, kebba, anchois)", price: 130 },
+                        { id: "fr_croquettes_crevettes", name: "Croquettes aux crevettes (crevettes)", price: 40 },
+                        { id: "fr_patats_bravas", name: "Patatas bravas", price: 35 },
+                        { id: "fr_hummus", name: "Hummus", price: 30 },
+                        { id: "fr_kebba", name: "Kebba (1 pièce)", price: 20 }
+                    ],
+                    "Plats": [
+                        { id: "fr_filet_boeuf", name: "Filet de boeuf (légumes sautés, purée)", price: 185 },
+                        { id: "fr_entrecote_boeuf", name: "Entrecôte de boeuf (sauce demi-glace, purée, légumes sautés)", price: 165 },
+                        { id: "fr_espadon_rigamonte", name: "Espadon Rigamonte (espadon, légumes sautés, riz, sauce tomate)", price: 150 },
+                        { id: "fr_espadon_sauce_blanche", name: "Espadon à la sauce blanche (espadon, sauce blanche, riz, légumes sautés)", price: 125 },
+                        { id: "fr_cordon_bleu", name: "Cordon bleu (Roulé de poulet, purée)", price: 100 },
+                        { id: "fr_poulet_pane_gratine", name: "Poulet pané gratiné", price: 95 },
+                        { id: "fr_emince_poulet", name: "Emincé de poulet (poulet, légumes sautés, sauce champignons)", price: 85 }
+                    ],
+                    "Pasta": [
+                        { id: "fr_penne_poulet_pesto", name: "Penne au poulet sauce pesto", price: 95 },
+                        { id: "fr_spaghetti_bolognaise", name: "Spaghetti à la bolognaise", price: 95 },
+                        { id: "fr_spaghetti_bolognaise_fromage", name: "Spaghetti bolognaise sauce fromage", price: 95 }
+                    ],
+                    "Pizzas": [
+                        { id: "fr_pizza_vegetarienne", name: "Pizza Végétarienne (Fromage mozzarella, tomate, divers accompagnements)", price: 75 },
+                        { id: "fr_pizza_margherita", name: "Pizza Margherita (Sauce tomate, burrata, mozzarella, classical mozzarella)", price: 70 }
+                    ],
+                    "Tajines & Grillades": [
+                        { id: "fr_tajine_crevettes_pilpil", name: "Tajine De Crevettes Pil Pil", price: 100 },
+                        { id: "fr_tajine_viande_pruneaux", name: "Tajine De Viande Aux Pruneaux", price: 90 },
+                        { id: "fr_tajine_viande_hachee", name: "Tajine De Viande Hachée (Viande hachée, œuf)", price: 75 },
+                        { id: "fr_brochettes_viande", name: "Brochettes De Viande (Brochettes de viande, frites, riz, petite salade)", price: 70 },
+                        { id: "fr_tajine_poulet", name: "Tajine De Poulet (Poulet, légumes de tajine)", price: 65 },
+                        { id: "fr_brochette_poulet", name: "Brochette De Poulet (Brochettes de poulet, frites, rice, petite salade)", price: 60 }
+                    ],
+                    "Salades": [
+                        { id: "fr_salade_burrata", name: "Salade burrata (burrata, parmesan, roquette, saumon, fruit sec)", price: 105 },
+                        { id: "fr_salade_frutello", name: "Salade frutello", price: 90 },
+                        { id: "fr_salade_qinoua", name: "Salade qinoua (Crevette, Qinoua, Sauce Mangue)", price: 80 },
+                        { id: "fr_cesar_crevettes", name: "César aux crevettes (crevettes, parmesan, croûtons, salade romaine, tomate cerise)", price: 80 },
+                        { id: "fr_avocat_crevettes", name: "Avocat crevettes (avocat, crevettes)", price: 80 },
+                        { id: "fr_oeufs_farcis", name: "Oeufs farcis (oeuf, thon, fromage édam)", price: 40 }
+                    ],
+                    "Desserts": [
+                        { id: "fr_cheese_kunafeh_pistache", name: "Cheese kunafeh pistache", price: 60 },
+                        { id: "fr_tiramisu", name: "Tiramisu (Biscuits, sirop café, creme, teramisu, poudre cacao)", price: 40 },
+                        { id: "fr_tarte_citron", name: "Tarte aux citron (Biscuits, crème citron)", price: 30 }
+                    ],
+                    "Boissons": [
+                        { id: "fr_red_mojito", name: "Red Mojito", price: 50 },
+                        { id: "fr_zaezae_special", name: "Zaezae Spécial", price: 50 },
+                        { id: "fr_classic_mojito", name: "Classic Mojito", price: 45 },
+                        { id: "fr_milk_shakes", name: "Milk shakes", price: 45 },
+                        { id: "fr_jus_ananas", name: "Jus ananas", price: 40 },
+                        { id: "fr_jus_frutello", name: "Jus Frutello", price: 35 },
+                        { id: "fr_coca_cola_zero", name: "Coca Cola Zéro 25cl", price: 25 }
+                    ]
+                },
+                "Pandy": {
+                    "Burgers": [
+                        { id: "sp_hamburger_frites", name: "Hamburger + Frites", price: 23 },
+                        { id: "sp_cheeseburger_frites", name: "Cheeseburger + Frites", price: 27 },
+                        { id: "sp_chickenburger_frites", name: "Chickenburger + Frites", price: 25 },
+                        { id: "sp_lixeburger_frites", name: "Lixeburger + Frites", price: 45 },
+                        { id: "sp_princeburger_frites", name: "Princeburger + Frites", price: 39 },
+                        { id: "sp_trioburger", name: "Trioburger", price: 52 },
+                        { id: "sp_kingburger", name: "Kingburger", price: 48 }
+                    ],
+                    "Paninis": [
+                        { id: "sp_panini_mixte", name: "Panini Mixte", price: 32 },
+                        { id: "sp_emince_poulet", name: "Emincé de Poulet (avec frites)", price: 57 },
+                        { id: "sp_blanc_poulet", name: "Blanc de Poulet (avec frites)", price: 56 },
+                        { id: "sp_panini_viande_hachee", name: "Panini Viande Hachée", price: 31 },
+                        { id: "sp_panini_poulet", name: "Panini Poulet", price: 28 },
+                        { id: "sp_escalope_poulet", name: "Escalope de Poulet (avec frites)", price: 60 },
+                        { id: "sp_brochette_dinde", name: "Brochette de Dinde (sauce tomate)", price: 41 }
+                    ],
+                    "Sandwichs": [
+                        { id: "sp_blue_sandwich", name: "Blue Sandwich (stick de poulet, jambon dinde, salade, tomate, oignon, œuf, frites)", price: 49 },
+                        { id: "sp_sandwich_mixte", name: "Sandwich Mixte (viande hachée, poulet, salade, tomate, oignon, frites)", price: 30 },
+                        { id: "sp_sandwich_viande_hachee", name: "Sandwich Viande Hachée (salade, tomate, frites)", price: 28 },
+                        { id: "sp_sandwich_poulet", name: "Sandwich Poulet (salade, tomate, oignon, frites)", price: 25 },
+                        { id: "sp_sandwich_poulet_30", name: "Sandwich Poulet", price: 30 },
+                        { id: "sp_sandwich_viande_hachee_36", name: "Sandwich Viande Hachée", price: 36 },
+                        { id: "sp_sandwich_mixte_40", name: "Sandwich Mixte", price: 40 },
+                        { id: "sp_sandwich_fruits_mer", name: "Sandwich Fruits de Mer", price: 45 }
+                    ],
+                    "Fried Chicken": [
+                        { id: "sp_fried_chicken", name: "Fried Chicken", price: 40 }
+                    ],
+                    "Tacos": [
+                        { id: "sp_tacos_poulet", name: "Tacos Poulet", price: 43 },
+                        { id: "sp_tacos_viande_hachee", name: "Tacos Viande Hachée", price: 52 },
+                        { id: "sp_tacos_cordon_bleu", name: "Tacos Cordon Bleu", price: 47 },
+                        { id: "sp_tacos_fruits_mer", name: "Tacos Fruits de Mer", price: 55 },
+                        { id: "sp_tacos_nuggets", name: "Tacos Nuggets", price: 35 },
+                        { id: "sp_tacos_mixte", name: "Tacos Mixte", price: 45 }
+                    ],
+                    "Gaufres": [
+                        { id: "sp_gaufre_nutella", name: "Gaufres Nutella", price: 27 },
+                        { id: "sp_gaufre_amandes_miel", name: "Gaufres aux Amandes et Miel", price: 29 },
+                        { id: "sp_gaufre_nutella_banane", name: "Gaufres Nutella Banane", price: 27 },
+                        { id: "sp_gaufre_amlou", name: "Gaufres Amlou", price: 27 },
+                        { id: "sp_gaufre_milka", name: "Gaufres Milka avec Chocolat", price: 35 },
+                        { id: "sp_gaufre_kinder_bueno", name: "Gaufres Kinder Bueno", price: 40 },
+                        { id: "sp_gaufre_oreo", name: "Gaufres Oreo", price: 32 }
+                    ],
+                    "Coupes Glacées": [
+                        { id: "sp_coupe_sorbet", name: "Coupe Sorbet (Fraise, Citron, Crème chantilly)", price: 32 },
+                        { id: "sp_coupe_enfants", name: "Coupe Enfants (Vanille, Fraise, Citron, Crème chantilly)", price: 32 },
+                        { id: "sp_coupe_pan_dy", name: "Coupe PAN DY (Yaourt, Fraise, Citron, Crème chantilly)", price: 48 },
+                        { id: "sp_coupe_split", name: "Coupe Split (Chocolat, Vanille, Pistache, Crème chantilly)", price: 48 },
+                        { id: "sp_coupe_valor", name: "Coupe Valor (Vanille, Crème chantilly)", price: 33 },
+                        { id: "sp_coupe_med", name: "Coupe Med (Yaourt, Citron, Crème chantilly)", price: 33 }
+                    ],
+                    "Entrées Chaudes": [
+                        { id: "sp_soupe_poisson", name: "Soupe de Poisson", price: 45 },
+                        { id: "sp_soupe_legumes", name: "Soupe de Légumes", price: 36 },
+                        { id: "sp_soupe_bebe", name: "Soupe Bébé (10 min de préparation)", price: 35 },
+                        { id: "sp_gratin_fruits_mer", name: "Gratin Fruits de Mer", price: 80 },
+                        { id: "sp_gratin_bolognaise", name: "Gratin Bolognaise", price: 48 },
+                        { id: "sp_gratin_poulet", name: "Gratin de Poulet", price: 45 }
+                    ],
+                    "Salades": [
+                        { id: "sp_salade_nicoise", name: "Salade Niçoise (pomme de terre, carotte, haricot vert, thon, anchois, œufs, laitue)", price: 50 },
+                        { id: "sp_salade_thon", name: "Salade de Thon (laitue, tomate, thon, maïs, œufs, olive noire, fromage)", price: 38 },
+                        { id: "sp_salade_cesar", name: "Salade César (laitue, fromage, croûtons, sauce césar, tomate, poulet mariné)", price: 58 },
+                        { id: "sp_avocat_crevettes", name: "Avocat aux Crevettes (avocat, crevettes, sauce cocktail)", price: 61 },
+                        { id: "sp_salade_pecheur", name: "Salade Pêcheur (laitue, crevette, moules, calamar, surimi, thon)", price: 68 },
+                        { id: "sp_salade_russe", name: "Salade Russe (tomate, oignon, concombre, laitue)", price: 35 },
+                        { id: "sp_salade_marocaine", name: "Salade Marocaine (tomate, oignon, concombre, laitue)", price: 38 }
+                    ],
+                    "Omelettes": [
+                        { id: "sp_omelette_nature", name: "Omelette Nature", price: 17 },
+                        { id: "sp_omelette_fromage", name: "Omelette au Fromage", price: 20 },
+                        { id: "sp_omelette_vegetarienne", name: "Omelette Végétarienne", price: 23 },
+                        { id: "sp_omelette_champignons", name: "Omelette aux Champignons", price: 23 },
+                        { id: "sp_omelette_espagnole", name: "Omelette Espagnole (Tortilla)", price: 25 },
+                        { id: "sp_omelette_fromage_thon", name: "Omelette Fromage et Thon", price: 28 },
+                        { id: "sp_omelette_fromage_dinde", name: "Omelette Fromage et Dinde", price: 28 }
+                    ],
+                    "Petits Déjeuners": [
+                        { id: "sp_pdj_marocain", name: "Marocain (Thé/Café, 2 œufs bledi, olives, huile d'olive, pain, soupe blanche, eau)", price: 40 },
+                        { id: "sp_pdj_panday", name: "Le Panday (Thé/Café, mini jus, croque, 2 mini viennoiseries, eau)", price: 50 },
+                        { id: "sp_pdj_francais", name: "Français (Thé/Café, mini jus, 2 mini viennoiseries, pain parisien, vache qui rit, miel, confiture, beurre, toast, mini salade fruits, eau)", price: 60 },
+                        { id: "sp_pdj_prestige", name: "Le Prestige (Thé/Café, 2 mini viennoiseries, pain, miel, confiture, beurre, amlou, eau)", price: 40 },
+                        { id: "sp_pdj_beldi", name: "Beldi (Thé/Café, mini jus, 2 œufs bledi, olives, fromage bledi, rghayef, harcha, huile d'olive, pain, eau)", price: 50 },
+                        { id: "sp_pdj_enfants", name: "Enfants (mini jus, corn flakes, toast nutella, eau)", price: 30 }
+                    ],
+                    "Viennoiseries": [
+                        { id: "sp_carre_creme", name: "Carré Crème", price: 8 },
+                        { id: "sp_pain_suisse", name: "Pain Suisse", price: 7 },
+                        { id: "sp_croissant_amandes", name: "Croissant aux Amandes", price: 8 },
+                        { id: "sp_croissant", name: "Croissant", price: 8 },
+                        { id: "sp_pain_raisins", name: "Pain aux Raisins", price: 7 }
+                    ],
+                    "Menus Enfants": [
+                        { id: "sp_menu_enfant1", name: "Menu Enfants 1 (Nugget + mini jus d'orange + frites + surprise)", price: 40 },
+                        { id: "sp_menu_enfant2", name: "Menu Enfants 2 (Hamburger normal + mini jus + frites + surprise)", price: 45 },
+                        { id: "sp_menu_enfant3", name: "Menu Enfants 3 (Chicken burger normal + mini jus + frites + surprise)", price: 41 },
+                        { id: "sp_menu_enfant4", name: "Menu Enfants 4 (Panini viande hachée + mini jus + frites + surprise)", price: 43 },
+                        { id: "sp_menu_enfant5", name: "Menu Enfants 5 (Panini Poulet + frites + mini jus + surprise)", price: 40 }
+                    ],
+                    "Pâtisseries & Cakes": [
+                        { id: "sp_rghayef_farci", name: "Rghayef Farci", price: 12 },
+                        { id: "sp_harcha_farci", name: "Harcha Farci", price: 12 },
+                        { id: "sp_pain_cake", name: "Pain Cake", price: 12 },
+                        { id: "sp_mlawi_farci", name: "Mlawi Farci", price: 12 },
+                        { id: "sp_toast_farci", name: "Toast Farci", price: 12 },
+                        { id: "sp_toast_fromage", name: "Toast au Fromage", price: 15 },
+                        { id: "sp_toast_special", name: "Toast Spécial (Fromage rouge, Dinde, Mortadelle)", price: 25 },
+                        { id: "sp_cake_financier", name: "Cake Financier", price: 10 },
+                        { id: "sp_cake_moelleux", name: "Cake Moelleux", price: 13 },
+                        { id: "sp_cake_brownie", name: "Cake Brownie", price: 16 },
+                        { id: "sp_cake_tigre", name: "Cake Tigre", price: 11 },
+                        { id: "sp_cake_normal", name: "Cake Normal", price: 12 }
+                    ],
+                    "Jus & Cocktails": [
+                        { id: "sp_fruit_saison", name: "Fruit de Saison", price: 40 },
+                        { id: "sp_ananas_presse", name: "Ananas Pressé", price: 40 },
+                        { id: "sp_pomme_presse", name: "Pomme Pressé", price: 28 },
+                        { id: "sp_carotte_presse", name: "Carotte Pressé", price: 20 },
+                        { id: "sp_grenade", name: "Grenade", price: 28 },
+                        { id: "sp_poire", name: "Poire", price: 30 },
+                        { id: "sp_pasteque", name: "Pastèque", price: 25 },
+                        { id: "sp_pasteque_pina_colada", name: "Pastèque Pina Colada", price: 28 },
+                        { id: "sp_mojito_menthe", name: "Cocktail Mojito à la Menthe", price: 30 },
+                        { id: "sp_mojito_fraise", name: "Cocktail Mojito Fraise", price: 30 },
+                        { id: "sp_mojito_redbull", name: "Cocktail Mojito Red Bull", price: 45 },
+                        { id: "sp_vitamine_100", name: "100% Vitamine", price: 43 },
+                        { id: "sp_energie_100", name: "100% Énergie", price: 45 }
+                    ]
+                }
+            },
+            "Supermarché": {
+                "Marjane": {
+                    "Épicerie & Conserves": [
+                        { id: "mj_thon_tamima", name: "Filets de thon à l'huile végétale TAMIMA 125g", price: 17 },
+                        { id: "mj_thon_tam", name: "Thon entier à l'huile végétale TAM 85g", price: 12 },
+                        { id: "mj_bimbo_pizza", name: "Bimbo Pizza Nature Bimbo 12p 192g", price: 12 }
+                    ],
+                    "Pains & Pâtes": [
+                        { id: "mj_pain_burger", name: "Pain burger Bimbo 4x320g", price: 15 },
+                        { id: "mj_tortillas", name: "Tortillas de farine de blé Mission 6x420g", price: 28 },
+                        { id: "mj_tacos_galettes", name: "Tacos (galettes) Assylor 6x230g", price: 14 }
+                    ],
+                    "Produits frais": [
+                        { id: "mj_fromage_gervais", name: "Fromage frais nature sucré Gervais 8x80g", price: 19 },
+                        { id: "mj_yaourt_danone", name: "Yaourt brassé nature Velouté Danone 8x110g", price: 17 }
+                    ],
+                    "Cuisine & Arts de la table": [
+                        { id: "mj_feuilles_brick", name: "Feuilles de brick Rouleau 3M", price: 22 },
+                        { id: "mj_feuilles_pastilla", name: "Feuilles de pastilla X10 350G", price: 23 },
+                        { id: "mj_coupelle", name: "Coupelle Diamètre 10cm", price: 9 },
+                        { id: "mj_plat_rond", name: "Plat rond à servir 26cm", price: 36 }
+                    ],
+                    "Hygiène & Soins": [
+                        { id: "mj_brosses_dents", name: "Brosses à dents pack eco Casino x4", price: 15 },
+                        { id: "mj_dentifrice", name: "Dentifrice blancheur 2 en 1 Casino 75ml", price: 18 },
+                        { id: "mj_gel_douche", name: "Gel douche à l'argan Marjane 750ml", price: 25 },
+                        { id: "mj_savon_main", name: "Savon à main liquide à la lavande Marjane 500ml", price: 14 },
+                        { id: "mj_masque_capillaire", name: "Masque capillaire à l'aloe vera Herbal Essences 180ml", price: 57 }
+                    ],
+                    "Entretien & Maison": [
+                        { id: "mj_lessive", name: "Lessive poudre Matic 3 en 1 Ariel 5Kg", price: 141 },
+                        { id: "mj_gel_wc", name: "Gel WC fraîcheur pin Marjane 1L", price: 20 },
+                        { id: "mj_liquide_vaisselle", name: "Liquide vaisselle concentré Marjane 500g", price: 13 },
+                        { id: "mj_lave_vitres", name: "Lave-vitres trois-en-un Marjane 1L", price: 15 },
+                        { id: "mj_oreiller", name: "Oreiller Richbond 70x45cm", price: 76 },
+                        { id: "mj_couette", name: "Couette imprimée Rosa 160x220cm", price: 239 },
+                        { id: "mj_serviette", name: "Serviette de bain Freehome 4 pièces", price: 70 }
+                    ],
+                    "Loisirs & Papeterie": [
+                        { id: "mj_peluche", name: "Peluche ours assis 100cm", price: 100 },
+                        { id: "mj_jeu_balance", name: "Jeu de balance (chat) 60 pièces", price: 149 },
+                        { id: "mj_etiquettes", name: "Étiquettes blanches adhésives 34x75mm X21", price: 13 }
+                    ],
+                    "High-Tech & Électroménager": [
+                        { id: "mj_macbook", name: "MacBook Air M1 256 Go Apple", price: 7999 },
+                        { id: "mj_hp_pc", name: "PC Portable HP 15,6\" (4 Go RAM)", price: 3999 },
+                        { id: "mj_tablette_samsung", name: "Tablette Samsung A9 LTE", price: 1999 },
+                        { id: "mj_oppo", name: "OPPO A5 Pro", price: 2999 },
+                        { id: "mj_samsung_s24", name: "Samsung Galaxy S24 FE 5G", price: 6299 },
+                        { id: "mj_imprimante", name: "Imprimante Canon", price: 649 },
+                        { id: "mj_ecouteurs", name: "Écouteurs Bluetooth ZATEC", price: 129 }
+                    ]
+                },
+            },
+            "Autre": {
+                "Service Coursier": {
+                    "SAISIE LIBRE": [] // Tableau vide déclenche l'espace d'écriture sur-mesure !
+                }
+            }
+        };
+
+        // --- MAP D'AFFICHAGE DES SOUS-CATÉGORIES ---
+        const SUBCAT_DISPLAY_NAMES = {
+            "SOUPES": "SOUPES", "NEMS (6 pièces)": "NEMS", "SALADES": "SALADES", "POKÉ": "POKÉ",
+            "TARTARE": "TARTARE", "NIGURI (2 pièces)": "NIGURI", "SASHIMI (5 pièces)": "SASHIMI", "MAKI": "MAKI",
+            "CALIFORNIA ROLLS": "CALIFORNIA ROLLS", "SPÉCIAUX ROLLS": "SPÉCIAUX ROLLS", "FRY ROLLS": "FRY ROLLS",
+            "AROMAKI (6 pièces)": "AROMAKI", "PLATS": "PLATS", "BROCHETTES": "BROCHETTES", "NOODLES": "NOODLES",
+            "RIZ CANTONAIS": "RIZ CANTONAIS", "PLATS THAI": "PLATS THAI", "DESSERTS (premiers)": "DESSERTS",
+            "JUS": "JUS", "BOISSONS": "BOISSONS", "PIZZA": "PIZZA", "AUTRE PLAT": "AUTRE PLAT",
+            "POISSONS / FRITURES": "POISSONS / FRITURES", "TACOS XL": "TACOS XL", "CHAWARMA": "CHAWARMA",
+            "SANDWICHS": "SANDWICHS", "BOISSONS (supplémentaires)": "BOISSONS 2", "SALADES (supplémentaires)": "SALADES 2",
+            "DESSERTS (supplémentaires)": "DESSERTS 2", "SAISIE LIBRE": "COMMANDE UNIQUE"
+        };
+
+        // --- STREAMING_CHUNK: Initialisation de l'état global et des sélecteurs DOM ---
+        let cart = JSON.parse(localStorage.getItem('el_habib_cart_v3')) || [];
+        let activeCategory = "Restaurant";
+        let activeEstablishment = "Fuji Wara";
+        let activeSubCategory = "SOUPES";
+        let userLocationString = "Non obtenue (Veuillez utiliser le bouton GPS)";
+
+        const categoryNavbar = document.getElementById('categoryNavbar');
+        const establishmentsSelection = document.getElementById('establishmentsSelection');
+        const establishmentsTitleLabel = document.getElementById('establishmentsTitleLabel');
+        const establishmentsGrid = document.getElementById('establishmentsGrid');
+        const subcategoryNavbar = document.getElementById('subcategoryNavbar');
+        const activeCategoryTitle = document.getElementById('activeCategoryTitle');
+        const itemsCountDisplay = document.getElementById('itemsCountDisplay');
+        const menuRenderContainer = document.getElementById('menuRenderContainer');
+        
+        // Modal et Éléments de l'interface
+        const bottomCartBar = document.getElementById('bottomCartBar');
+        const bottomCartBadge = document.getElementById('bottomCartBadge');
+        const bottomCartSubtitle = document.getElementById('bottomCartSubtitle');
+        const bottomCartTotal = document.getElementById('bottomCartTotal');
+
+        const cartModalBackdrop = document.getElementById('cartModalBackdrop');
+        const cartModal = document.getElementById('cartModal');
+        const btnCloseCartModal = document.getElementById('btnCloseCartModal');
+        const cartItemsList = document.getElementById('cartItemsList');
+        const cartTotalPrice = document.getElementById('cartTotalPrice');
+        const btnGetLocation = document.getElementById('btnGetLocation');
+        const locationStatus = document.getElementById('locationStatus');
+        const btnOrderWhatsapp = document.getElementById('btnOrderWhatsapp');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderNavbar();
+            renderEstablishmentSelection();
+            renderSubNavbar();
+            renderProducts();
+            refreshCartView();
+            initiateAutomaticGeolocation();
+        });
+
+        // Fonction de toast pour les notifications esthétiques (remplace alert)
+        function showToast(message, type = "success") {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type === 'error' ? 'error' : ''}`;
+            
+            let icon = '<i class="fa-solid fa-circle-check" style="color: #22c55e;"></i>';
+            if (type === "error") {
+                icon = '<i class="fa-solid fa-circle-exclamation" style="color: #ef4444;"></i>';
+            }
+            
+            toast.innerHTML = `${icon} <span>${message}</span>`;
+            container.appendChild(toast);
+            
+            setTimeout(() => { toast.classList.add('show'); }, 10);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => { toast.remove(); }, 300);
+            }, 3000);
+        }
+
+        function renderNavbar() {
+            categoryNavbar.innerHTML = '';
+            const categories = ['Restaurant & Snack','Pâtisserie & Café', 'Supermarché', 'Autre'];
+            categories.forEach(catName => {
+                const button = document.createElement('button');
+                button.className = `category-btn ${catName === activeCategory ? 'active' : ''}`;
+                
+                let icon = 'fa-utensils';
+                if (catName === 'Supermarché') icon = 'fa-shop';
+                if (catName === 'Autre') icon = 'fa-ellipsis';
+                if (catName === 'Pâtisserie & Café') icon = 'fa-cake-candles';
+                
+                button.innerHTML = `<i class="fa-solid ${icon}"></i> ${catName}`;
+                button.addEventListener('click', () => {
+                    activeCategory = catName;
+                    
+                    // Récupère dynamiquement le premier établissement disponible de cette catégorie
+                    const availableEst = Object.keys(MULTI_CATEGORIES_DB[activeCategory]);
+                    activeEstablishment = availableEst[0];
+                    
+                    // Récupère dynamiquement la première sous-catégorie disponible de cet établissement
+                    const availableSub = Object.keys(MULTI_CATEGORIES_DB[activeCategory][activeEstablishment]);
+                    activeSubCategory = availableSub[0];
+
+                    document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    renderEstablishmentSelection();
+                    renderSubNavbar();
+                    renderProducts();
+                });
+                categoryNavbar.appendChild(button);
+            });
+        }
+
+        function renderEstablishmentSelection() {
+            establishmentsSelection.style.display = "block";
+            establishmentsGrid.innerHTML = '';
+            
+            // Adapter le label de titre en fonction de la catégorie principale
+            let label = "Sélectionner un Restaurant & Snack";
+            if (activeCategory === "Supermarché") label = "Sélectionner un Magasin";
+            if (activeCategory === "Autre") label = "Sélectionner un Service";
+            if (activeCategory === "Pâtisserie & Café") label = "Sélectionner une Pâtisserie";
+            
+            establishmentsTitleLabel.innerHTML = `<i class="fa-solid fa-store"></i> ${label}`;
+            
+            const establishments = Object.keys(MULTI_CATEGORIES_DB[activeCategory]);
+            
+            establishments.forEach(estName => {
+                const card = document.createElement('button');
+                card.className = `establishment-card-btn ${estName === activeEstablishment ? 'active' : ''}`;
+                
+                let icon = "fa-utensils";
+                if (activeCategory === "Supermarché") icon = "fa-cart-shopping";
+                if (activeCategory === "Autre") icon = "fa-truck-ramp-box";
+
+                card.innerHTML = `
+                    <i class="fa-solid ${icon}"></i>
+                    <span>${estName}</span>
+                `;
+                card.addEventListener('click', () => {
+                    activeEstablishment = estName;
+                    
+                    // Sélectionner par défaut la première sous-catégorie de cet établissement
+                    activeSubCategory = Object.keys(MULTI_CATEGORIES_DB[activeCategory][estName])[0];
+                    
+                    document.querySelectorAll('.establishment-card-btn').forEach(btn => btn.classList.remove('active'));
+                    card.classList.add('active');
+                    
+                    renderSubNavbar();
+                    renderProducts();
+                });
+                establishmentsGrid.appendChild(card);
+            });
+        }
+
+        function renderSubNavbar() {
+            if (MULTI_CATEGORIES_DB[activeCategory] && MULTI_CATEGORIES_DB[activeCategory][activeEstablishment]) {
+                subcategoryNavbar.style.display = "flex";
+                subcategoryNavbar.innerHTML = '';
+                
+                Object.keys(MULTI_CATEGORIES_DB[activeCategory][activeEstablishment]).forEach(subKey => {
+                    const button = document.createElement('button');
+                    const displayName = SUBCAT_DISPLAY_NAMES[subKey] || subKey;
+                    button.className = `subcategory-btn ${subKey === activeSubCategory ? 'active' : ''}`;
+                    button.textContent = displayName;
+                    
+                    button.addEventListener('click', () => {
+                        activeSubCategory = subKey;
+                        document.querySelectorAll('.subcategory-btn').forEach(btn => btn.classList.remove('active'));
+                        button.classList.add('active');
+                        renderProducts();
+                    });
+                    
+                    subcategoryNavbar.appendChild(button);
+                });
+            } else {
+                subcategoryNavbar.style.display = "none";
+            }
+        }
+
+        function renderProducts() {
+            menuRenderContainer.innerHTML = '';
+            
+            // Si catégorie "Autre" (qui ne contient pas de produits avec des prix mais un espace de saisie libre)
+            if (activeCategory === "Autre") {
+                activeCategoryTitle.textContent = `Commande Personnalisée`;
+                itemsCountDisplay.textContent = `(Sur-mesure)`;
+
+                const customBox = document.createElement('div');
+                customBox.className = 'custom-order-box';
+                customBox.innerHTML = `
+                    <h3><i class="fa-solid fa-pen-to-square"></i> Que voulez-vous commander ?</h3>
+                    <p>Saisissez ici en détail les articles dont vous avez besoin. Nos livreurs s'occupent d'aller les acheter pour vous !</p>
+                    <textarea class="custom-textarea" id="customTextRequest" placeholder="Ex: Un paquet de café de marque X, deux croissants chauds de la boulangerie Y..."></textarea>
+                    <button class="btn-add-custom" id="btnAddCustomItem">
+                        <i class="fa-solid fa-cart-arrow-down"></i> Ajouter à mon panier
+                    </button>
+                `;
+
+                menuRenderContainer.appendChild(customBox);
+
+                // Écouteur pour ajouter l'élément personnalisé au panier
+                document.getElementById('btnAddCustomItem').addEventListener('click', () => {
+                    const textVal = document.getElementById('customTextRequest').value.trim();
+                    if (!textVal) {
+                        showToast("Veuillez d'abord rédiger votre demande de commande.", "error");
+                        return;
+                    }
+                    
+                    const customId = `custom_${Date.now()}`;
+                    addItemToCart(customId, textVal, 0, true);
+                    
+                    document.getElementById('customTextRequest').value = '';
+                    showToast("Votre demande personnalisée a été ajoutée au panier ! Cliquez sur le panier en bas pour finaliser.");
+                });
+
+            } else {
+                // Rendu standard des produits (sans images)
+                const displayName = SUBCAT_DISPLAY_NAMES[activeSubCategory] || activeSubCategory;
+                activeCategoryTitle.textContent = `${activeEstablishment} ➔ ${displayName}`;
+                
+                const productList = MULTI_CATEGORIES_DB[activeCategory][activeEstablishment][activeSubCategory] || [];
+                itemsCountDisplay.textContent = `(${productList.length} articles)`;
+
+                const gridEl = document.createElement('div');
+                gridEl.className = 'products-grid';
+
+                productList.forEach(prod => {
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+
+                    card.innerHTML = `
+                        <div class="product-details">
+                            <div class="product-name">${prod.name}</div>
+                            <span class="product-price">${prod.price} DH</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addItemToCart('${prod.id}', '${escapeHtml(prod.name)}', ${prod.price})" title="Ajouter au panier">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    `;
+                    gridEl.appendChild(card);
+                });
+
+                menuRenderContainer.appendChild(gridEl);
+            }
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        }
+
+        function addItemToCart(id, name, price, isCustom = false) {
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, quantity: 1, isCustom });
+            }
+            saveAndRefreshCart();
+            showToast("Article ajouté au panier !");
+        }
+
+        function updateQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+            }
+            saveAndRefreshCart();
+        }
+
+        function removeItem(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveAndRefreshCart();
+            showToast("Article retiré du panier.");
+        }
+
+        function saveAndRefreshCart() {
+            localStorage.setItem('el_habib_cart_v3', JSON.stringify(cart));
+            refreshCartView();
+        }
+
+        function refreshCartView() {
+            cartItemsList.innerHTML = '';
+            let totalAmount = 0;
+            let totalUnits = 0;
+
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = `
+                    <div class="cart-empty-msg" style="color: var(--text-muted); text-align: center; padding: 30px 10px;">
+                        <i class="fa-solid fa-basket-shopping" style="font-size: 2.5rem; margin-bottom: 10px; color: #333;"></i>
+                        <p>Votre panier est vide</p>
+                    </div>
+                `;
+                bottomCartSubtitle.textContent = "Aucun article sélectionné";
+                bottomCartTotal.textContent = "0.00 DH";
+                bottomCartBadge.textContent = "0";
+            } else {
+                cart.forEach(item => {
+                    const subtotal = item.price * item.quantity;
+                    totalUnits += item.quantity;
+
+                    const row = document.createElement('div');
+                    row.className = 'cart-item';
+                    
+                    let priceText = "";
+                    let totalText = "";
+
+                    if (item.isCustom) {
+                        priceText = `<span class="cart-item-custom-label">Prix à définir</span>`;
+                        totalText = `<span class="cart-item-custom-label">À définir</span>`;
+                    } else {
+                        totalAmount += subtotal;
+                        priceText = `${item.price} DH/u`;
+                        totalText = `${subtotal} DH`;
+                    }
+
+                    row.innerHTML = `
+                        <div class="cart-item-row1">
+                            <span class="cart-item-name">${item.name}</span>
+                            <button class="cart-item-del-btn" onclick="removeItem('${item.id}')" title="Supprimer">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                        <div class="cart-item-row2">
+                            <div class="cart-item-controls">
+                                <button class="cart-qty-btn" onclick="updateQuantity('${item.id}', -1)"><i class="fa-solid fa-minus"></i></button>
+                                <span class="cart-qty-val">${item.quantity}</span>
+                                <button class="cart-qty-btn" onclick="updateQuantity('${item.id}', 1)"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                            <div class="cart-item-prices">
+                                <div class="cart-item-subtotal">${totalText}</div>
+                                <div class="cart-item-uprice">${priceText}</div>
+                            </div>
+                        </div>
+                    `;
+                    cartItemsList.appendChild(row);
+                });
+
+                // Mettre à jour la barre flottante du bas (Uniquement le total inclut la mention de livraison)
+                bottomCartSubtitle.textContent = `${totalUnits} article(s) dans le panier`;
+                bottomCartTotal.textContent = `${totalAmount.toFixed(2)} DH (+ frais de livraison)`;
+                bottomCartBadge.textContent = totalUnits;
+            }
+
+            // Mettre à jour le total dans la modal du panier (Avec la mention de livraison)
+            cartTotalPrice.textContent = `${totalAmount.toFixed(2)} DH`;
+        }
+
+        btnGetLocation.addEventListener('click', () => {
+            locationStatus.className = "location-status";
+            locationStatus.textContent = "Mise à jour de votre position en cours...";
+            executeGeolocationLookup();
+        });
+
+        function initiateAutomaticGeolocation() {
+            executeGeolocationLookup();
+        }
+
+        function executeGeolocationLookup() {
+            if (!navigator.geolocation) {
+                handleLocationError("La géolocalisation n'est pas supportée par votre navigateur.");
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    userLocationString = `Lat: ${lat.toFixed(5)}, Lon: ${lon.toFixed(5)}`;
+                    
+                    fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`, {
+                        headers: { 'Accept-Language': 'fr' }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data && data.display_name) {
+                            userLocationString = data.display_name;
+                            locationStatus.className = "location-status success";
+                            locationStatus.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#22c55e; margin-right:6px;"></i> Adresse : ${userLocationString}`;
+                        } else {
+                            locationStatus.className = "location-status success";
+                            locationStatus.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#eab308; margin-right:6px;"></i> Position obtenue : [${userLocationString}]`;
+                        }
+                    })
+                    .catch(() => {
+                        locationStatus.className = "location-status success";
+                        locationStatus.innerHTML = `<i class="fa-solid fa-circle-check" style="color:#eab308; margin-right:6px;"></i> Coordonnées GPS : ${userLocationString}`;
+                    });
+                },
+                (error) => {
+                    let errMsg = "Position non disponible";
+                    if (error.code === error.PERMISSION_DENIED) {
+                        errMsg = "Accès à la localisation refusé. Veuillez l'activer.";
+                    } else if (error.code === error.POSITION_UNAVAILABLE) {
+                        errMsg = "Position GPS indisponible.";
+                    } else if (error.code === error.TIMEOUT) {
+                        errMsg = "Temps d'attente de localisation dépassé.";
+                    }
+                    handleLocationError(errMsg);
+                },
+                { enableHighAccuracy: true, timeout: 7000 }
+            );
+        }
+
+        function handleLocationError(msg) {
+            userLocationString = "Adresse non disponible (Sera précisée par WhatsApp)";
+            locationStatus.className = "location-status error";
+            locationStatus.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> ${msg}`;
+        }
+
+               btnOrderWhatsapp.addEventListener('click', () => {
+            if (cart.length === 0) {
+                showToast("Votre panier est vide. Veuillez ajouter des articles.", "error");
+                return;
+            }
+
+            let totalOrderPrice = 0;
+            let message = `*EL HABIB DELIVERY - NOUVELLE COMMANDE*\n`;
+            message += `====================================\n\n`;
+
+            // --- Nom du restaurant / établissement ---
+            message += `🏪 *Établissement :* ${activeEstablishment}\n`;
+            message += `📂 *Catégorie :* ${activeCategory}\n\n`;
+            message += `------------------------------------\n`;
+
+            // --- Liste des articles ---
+            cart.forEach(item => {
+                if (item.isCustom) {
+                    message += `🛒 *${item.quantity}x* Demande personnalisée :\n`;
+                    message += `    └─ _Description:_ ${item.name}\n`;
+                    message += `    └─ _Prix:_ *À définir (+ frais de livraison)*\n\n`;
+                } else {
+                    const sub = item.price * item.quantity;
+                    totalOrderPrice += sub;
+                    message += `🛒 *${item.quantity}x* ${item.name}\n`;
+                    message += `    └─ _Prix unitaire:_ ${item.price} DH\n`;
+                    message += `    └─ _Sous-total:_ *${sub} DH (+ frais de livraison)*\n\n`;
+                }
+            });
+
+            // --- Total général ---
+            message += `------------------------------------\n`;
+            message += `💰 *TOTAL ARTICLES : ${totalOrderPrice.toFixed(2)} DH* (+ frais de livraison)\n`;
+            message += `====================================\n\n`;
+
+            // --- Localisation exacte ---
+            message += `📍 *Adresse de livraison exacte :*\n`;
+            message += `${userLocationString}\n\n`;
+
+            // --- Message de demande ---
+            message += `⚡ _Merci de traiter ma livraison le plus rapidement possible !_\n`;
+            message += `📞 Contact : ${userLocationString.includes('Non obtenue') ? 'à préciser' : 'via WhatsApp'}`;
+
+            const whatsappNumber = "212630277006";
+            const targetUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(targetUrl, '_blank');
+        });
+
+        // Gestion de la visibilité de la modal panier
+        bottomCartBar.addEventListener('click', () => {
+            cartModalBackdrop.classList.add('open');
+            cartModal.classList.add('open');
+            refreshCartView();
+        });
+
+        btnCloseCartModal.addEventListener('click', () => {
+            cartModalBackdrop.classList.remove('open');
+            cartModal.classList.remove('open');
+        });
+
+        cartModalBackdrop.addEventListener('click', () => {
+            cartModalBackdrop.classList.remove('open');
+            cartModal.classList.remove('open');
+        });
+    </script>
+</body>
+</html>
